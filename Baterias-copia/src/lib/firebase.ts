@@ -5,7 +5,7 @@ import { getAuth } from 'firebase/auth';
 // Read config from Vite environment variables (with fallback placeholders)
 // Copia demo: sin configuración real. "firebase/*" apunta a un Firebase simulado local (ver vite.config.ts).
 export const firebaseConfig = {
-  apiKey: 'demo',
+  apiKey: '',
   authDomain: 'demo.local',
   databaseURL: 'https://demo.local',
   projectId: 'demo-bluetti',
@@ -15,14 +15,8 @@ export const firebaseConfig = {
 };
 
 // Check if a real Firebase configuration is present
-export const isFirebaseConfigured: boolean = Boolean(
-  firebaseConfig.apiKey &&
-  firebaseConfig.apiKey !== 'YOUR_API_KEY' &&
-  !firebaseConfig.apiKey.includes('YOUR_') &&
-  firebaseConfig.projectId &&
-  firebaseConfig.projectId !== 'YOUR_PROJECT_ID' &&
-  !firebaseConfig.projectId.includes('YOUR_')
-);
+// Copia demo: siempre usa el Firebase simulado local.
+export const isFirebaseConfigured: boolean = true;
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const db = getDatabase(app);

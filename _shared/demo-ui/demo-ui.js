@@ -13,18 +13,33 @@ const PORTFOLIO_URL = demo.portfolioUrl || 'https://priscila-portfolio.web.app';
 (function guardNetwork() {
   if (typeof window === 'undefined' || window.__demoGuard) return;
   window.__demoGuard = true;
-  const okHosts = ['apis.datos.gob.ar', 'dolarapi.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
+  // Las lecturas públicas (cotizaciones, provincias, diccionario) se permiten; cualquier escritura
+  // hacia afuera, o cualquier llamada a los backends originales (reemplazados por demo.invalid), se simula.
   const origFetch = window.fetch.bind(window);
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
     const method = (init.method || (input && input.method) || 'GET').toUpperCase();
     const sameOrigin = url.origin === location.origin;
-    if (!sameOrigin && (method !== 'GET' || !okHosts.includes(url.hostname))) {
+    if (!sameOrigin && (method !== 'GET' || url.hostname.endsWith('demo.invalid'))) {
       const body = (demo.fetchMock && demo.fetchMock(url, init)) || { ok: true, demo: true, message: 'Acción simulada: la demo no se conecta a servidores.' };
       return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     return origFetch(input, init);
   };
+})();
+
+// ---------- 1b. Entrar directo con ?rol=admin (links del README y capturas) ----------
+(function roleFromUrl() {
+  if (typeof location === 'undefined') return;
+  const params = new URLSearchParams(location.search);
+  if (!params.has('rol')) return;
+  const wanted = params.get('rol');
+  const r = (demo.roles || []).find((x) => String(x.role ?? 'visitante') === wanted);
+  setRole(wanted === 'visitante' ? null : wanted);
+  if (r && r.session) { try { for (const [k, v] of Object.entries(r.session)) v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} }
+  params.delete('rol');
+  const q = params.toString();
+  history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
 })();
 
 // ---------- 2. Estilos ----------

@@ -54,8 +54,8 @@ export default {
     portfolioUrl: PORTFOLIO_URL,
     extraCss: 'header.fixed, header.sticky, nav.fixed{top:34px !important}',
     roles: [
-      { label: 'Visitante', desc: 'Landing y pedido de visita técnica', path: '/', session: { pmb_admin: null } },
-      { label: 'Administración', desc: 'Clientes, estados y calendario de trabajos', path: '/admin', session: ADMIN },
+      { label: 'Visitante', role: null, desc: 'Landing y pedido de visita técnica', path: '/', session: { pmb_admin: null } },
+      { label: 'Administración', role: 'admin', desc: 'Clientes, estados y calendario de trabajos', path: '/admin', session: ADMIN },
     ],
     pimbi: {
       subtitle: 'Te muestro cómo funciona PMB Servicios',

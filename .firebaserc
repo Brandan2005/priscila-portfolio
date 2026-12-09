@@ -1,0 +1,41 @@
+{
+  "projects": {
+    "default": "priscila-brandan-portfolio"
+  },
+  "targets": {
+    "priscila-brandan-portfolio": {
+      "hosting": {
+        "portada": [
+          "priscila-brandan-portfolio"
+        ],
+        "studiobylo": [
+          "priscila-demo-studiobylo"
+        ],
+        "lared": [
+          "priscila-demo-lared"
+        ],
+        "torija": [
+          "priscila-demo-torija"
+        ],
+        "mundogas": [
+          "priscila-demo-mundogas"
+        ],
+        "serviciospmb": [
+          "priscila-demo-serviciospmb"
+        ],
+        "bluetti": [
+          "priscila-demo-bluetti"
+        ],
+        "gestorpmb": [
+          "priscila-demo-gestorpmb"
+        ],
+        "produccion": [
+          "priscila-demo-produccion"
+        ],
+        "english": [
+          "priscila-demo-english"
+        ]
+      }
+    }
+  }
+}

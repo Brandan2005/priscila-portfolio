@@ -11,8 +11,8 @@ export default {
     portfolioUrl: PORTFOLIO_URL,
     extraCss: '.encabezado{top:34px}',
     roles: [
-      { label: 'Visitante', desc: 'Tienda, catálogo y pedido de service', path: '/', session: { 'mg:sesion': null } },
-      { label: 'Panel del local', desc: 'Resumen, consultas, ventas, services, equipo', path: '/admin/', session: ADMIN },
+      { label: 'Visitante', role: null, desc: 'Tienda, catálogo y pedido de service', path: '/', session: { 'mg:sesion': null } },
+      { label: 'Panel del local', role: 'admin', desc: 'Resumen, consultas, ventas, services, equipo', path: '/admin/', session: ADMIN },
     ],
     pimbi: {
       subtitle: 'Te muestro cómo funciona Mundo Gas',
