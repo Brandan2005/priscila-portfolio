@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatización con IA · Priscila Brandan</title>
+  <meta name="description" content="Flujo de automatización comercial en Make: Notion, Gemini, Slack y Gmail." />
+  <link rel="icon" href="./pimbi.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>try { const t = localStorage.getItem('pf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <style>
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 24px 80px; }
+    .flow { display: grid; gap: 14px; margin-top: 28px; }
+    .step { display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; opacity: .45; transition: opacity .35s, transform .35s, border-color .35s; }
+    .step.on { opacity: 1; transform: translateX(6px); border-color: var(--brand); }
+    .step .n { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font: 800 22px "Bricolage Grotesque", sans-serif; background: var(--bg-2); }
+    .step h3 { font-size: 20px; margin-bottom: 4px; }
+    .step p { margin: 0; color: var(--ink-2); }
+    .branch { margin-left: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); margin-bottom: 6px; }
+    .err { border-color: #d14b4b !important; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .why { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .why article { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .why p { color: var(--ink-2); margin: 6px 0 0; font-size: 15px; }
+    .back { display: inline-block; margin-bottom: 18px; font-weight: 700; text-decoration: none; color: var(--ink-2); }
+    @media (max-width: 700px) { .branch { margin-left: 0; grid-template-columns: 1fr; } .why { grid-template-columns: 1fr; } .wrap { padding: 32px 16px 60px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./index.html">← Volver al portfolio</a>
+    <p class="eyebrow">Trabajo final · Inteligencia Artificial aplicada</p>
+    <h1 style="font-size:clamp(32px,5vw,52px)">Propuestas comerciales que se escriben solas (y que revisa una persona)</h1>
+    <p class="lead">Un escenario de <b>Make</b> que conecta Notion, Google Gemini, Slack y Gmail. Cada lead nuevo pasa por la IA, pero nada sale hacia el cliente sin aprobación humana.</p>
+    <div class="controls"><button class="btn primary" id="play" type="button">▶ Ver el flujo paso a paso</button><button class="btn" id="fail" type="button">Simular que la IA falla</button></div>
+
+    <div class="flow" id="flow">
+      <div class="step" data-s="1"><div class="n">1</div><div><span class="tag">Notion</span><h3>Detecta el lead</h3><p>Make vigila la base de datos de leads y se dispara cada vez que entra o se actualiza uno.</p></div></div>
+      <div class="step" data-s="2"><div class="n">2</div><div><span class="tag">Router</span><h3>Evalúa en qué estado está</h3><p>Si el lead está <b>Pendiente</b>, va a la IA. Si tiene la casilla <b>Aprobado</b>, se envía la propuesta.</p></div></div>
+      <div class="branch">
+        <div class="step" data-s="3"><div class="n">3</div><div><span class="tag">Gemini</span><h3>Redacta el borrador</h3><p>Lee los requerimientos técnicos del cliente y escribe una propuesta comercial a medida.</p></div></div>
+        <div class="step" data-s="3b"><div class="n">✓</div><div><span class="tag">Gmail</span><h3>Envía la propuesta aprobada</h3><p>Toma el correo del cliente y le manda la versión que una persona aprobó.</p></div></div>
+      </div>
+      <div class="branch">
+        <div class="step" data-s="4"><div class="n">4</div><div><span class="tag">Notion</span><h3>Guarda el borrador</h3><p>Lo escribe en la columna "Borrador" y cambia el estado a "Procesado IA".</p></div></div>
+        <div class="step err" data-s="e"><div class="n">!</div><div><span class="tag">Manejo de errores</span><h3>Si la IA no responde</h3><p>Se atrapa el error y queda registrado "Error de conexión con la IA", sin romper el resto del flujo.</p></div></div>
+      </div>
+      <div class="branch">
+        <div class="step" data-s="5"><div class="n">5</div><div><span class="tag">Slack</span><h3>Avisa al equipo</h3><p>Un mensaje indica que hay un borrador listo para revisar. Después, alguien lo aprueba en Notion y vuelve al paso 2.</p></div></div>
+      </div>
+    </div>
+
+    <section class="why">
+      <article><h3>Humano en el circuito</h3><p>La IA acelera la parte repetitiva, pero la decisión final siempre la toma una persona.</p></article>
+      <article><h3>Errores contemplados</h3><p>Si un servicio externo falla, el flujo lo registra y sigue: nada se pierde en silencio.</p></article>
+      <article><h3>Herramientas que el equipo ya usa</h3><p>Notion, Slack y Gmail: no hubo que aprender un sistema nuevo para aprovecharlo.</p></article>
+    </section>
+  </main>
+  <script>
+    const steps = (ids) => ids.map((i) => document.querySelector(`[data-s="${i}"]`));
+    let timer;
+    function run(seq) {
+      clearTimeout(timer);
+      document.querySelectorAll('.step').forEach((s) => s.classList.remove('on'));
+      let i = 0;
+      const tick = () => { if (i < seq.length) { seq[i].classList.add('on'); seq[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); i++; timer = setTimeout(tick, 900); } };
+      tick();
+    }
+    document.getElementById('play').onclick = () => run(steps(['1', '2', '3', '4', '5', '3b']));
+    document.getElementById('fail').onclick = () => run(steps(['1', '2', '3', 'e']));
+    document.querySelectorAll('.step').forEach((s) => s.classList.add('on'));
+  </script>
+</body>
+</html>
