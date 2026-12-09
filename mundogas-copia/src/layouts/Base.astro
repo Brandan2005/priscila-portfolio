@@ -1,0 +1,165 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import ListaConsulta from '../islands/ListaConsulta';
+import AvisoCookies from '../islands/AvisoCookies';
+import { IcoWhatsApp, IcoMenu, IcoLista } from '../components/Iconos';
+import { NEGOCIO, MARCAS_SERVICE } from '../config/negocio';
+import { RUBROS } from '../lib/catalogo';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { titulo, descripcion, imagen = '/img/og.png', jsonld = [], noindex = false } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const ruta = Astro.url.pathname;
+const activo = (p: string) => (p === '/' ? ruta === '/' : ruta.startsWith(p)) ? 'page' : undefined;
+
+const negocioLD = {
+  '@context': 'https://schema.org',
+  '@type': ['Store', 'HVACBusiness'],
+  '@id': new URL('/#negocio', Astro.site).href,
+  name: NEGOCIO.nombre,
+  description: 'Venta de repuestos y artefactos de gas, y service técnico de estufas, calefones, termotanques y cocinas.',
+  url: Astro.site?.href,
+  telephone: '+' + NEGOCIO.whatsapp,
+  email: NEGOCIO.email,
+  image: new URL('/img/local.jpg', Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: NEGOCIO.direccion, addressLocality: NEGOCIO.localidad, addressRegion: NEGOCIO.provincia, addressCountry: 'AR' },
+  paymentAccepted: 'Transferencia bancaria, efectivo',
+  currenciesAccepted: 'ARS',
+  brand: MARCAS_SERVICE.map((m) => ({ '@type': 'Brand', name: m })),
+};
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#e6eaef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Mundo Gas" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL(imagen, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify([negocioLD, ...jsonld])} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only">Ir al contenido</a>
+    <div class="ayuda">
+      <div class="contenedor">
+        <span>¿Necesitás ayuda? Te atendemos por teléfono o WhatsApp.</span>
+        <a href={`tel:+${NEGOCIO.whatsapp}`}>Llamar al {NEGOCIO.telefonoVisible}</a>
+      </div>
+    </div>
+    <header class="encabezado" id="encabezado" transition:persist>
+      <div class="contenedor encabezado__fila">
+        <Logo />
+        <nav class="nav" id="nav" aria-label="Principal">
+          <a href="/tienda/" aria-current={activo('/tienda')}>Comprar</a>
+          <a href="/service/" aria-current={activo('/service')}>Pedir un técnico</a>
+          <a href="/#local">Dónde estamos</a>
+          <a href="/#preguntas">Cómo comprar</a>
+        </nav>
+        <div class="encabezado__acciones">
+          <button class="btn btn--chico btn--borde btn-lista" type="button" data-abrir-lista aria-label="Ver mi pedido">
+            <IcoLista /><span class="btn-lista__texto">Mi pedido</span><span class="btn-lista__n" data-contador>0</span>
+          </button>
+          <button class="icono-btn menu-btn" type="button" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false" id="menu-btn"><IcoMenu /></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        <div class="pie__grid">
+          <div>
+            <Logo />
+            <p style="max-width:34ch;margin-top:14px">Repuestos y artefactos de gas, con service técnico de las marcas que más se usan en el país.</p>
+          </div>
+          <div>
+            <h4>Tienda</h4>
+            <ul>{RUBROS.slice(0, 6).map((r) => <li><a href={`/tienda/${r.id}/`}>{r.corto}</a></li>)}</ul>
+          </div>
+          <div>
+            <h4>Service</h4>
+            <ul>{MARCAS_SERVICE.map((m) => <li><a href="/service/">Service {m}</a></li>)}</ul>
+          </div>
+          <div>
+            <h4>Local</h4>
+            <ul>
+              <li>{NEGOCIO.direccion}, {NEGOCIO.localidad}</li>
+              {NEGOCIO.horarios.map((h) => <li>{h.dias}: {h.horas}</li>)}
+              <li><a href={`https://wa.me/${NEGOCIO.whatsapp}`}>WhatsApp {NEGOCIO.telefonoVisible}</a></li>
+              <li><a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pie__legal">
+          <span>© {new Date().getFullYear()} Mundo Gas. Los precios incluyen IVA y pueden cambiar sin aviso.</span>
+          <span class="pie__links">
+            <a href="/privacidad/">Privacidad</a>
+            <button type="button" class="pie__cookies" onclick="window.dispatchEvent(new CustomEvent('mg:configurar-cookies'))">Configurar cookies</button>
+            <a href="/admin/">Acceso al panel</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-flotante" href={`https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent('Hola Mundo Gas, les escribo desde la página web.')}`} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp" data-wa transition:persist>
+      <IcoWhatsApp />
+    </a>
+
+    <ListaConsulta client:idle transition:persist />
+    <AvisoCookies client:idle transition:persist />
+
+    <script>
+      const iniciar = () => {
+        const enc = document.getElementById('encabezado');
+        const nav = document.getElementById('nav');
+        const btn = document.getElementById('menu-btn');
+        const alScroll = () => enc?.setAttribute('data-scroll', window.scrollY > 8 ? '1' : '0');
+        alScroll();
+        window.addEventListener('scroll', alScroll, { passive: true });
+        if (btn && nav && !btn.dataset.listo) {
+          btn.dataset.listo = '1';
+          btn.addEventListener('click', () => {
+            const abierto = nav.dataset.abierto === '1';
+            nav.dataset.abierto = abierto ? '0' : '1';
+            btn.setAttribute('aria-expanded', String(!abierto));
+          });
+        }
+        nav?.setAttribute('data-abierto', '0');
+        // Marca la página activa (el encabezado persiste entre transiciones).
+        nav?.querySelectorAll('a').forEach((a) => {
+          const href = a.getAttribute('href') || '';
+          const activo = !href.includes('#') && location.pathname.startsWith(href);
+          if (activo) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      document.addEventListener('astro:page-load', iniciar);
+    </script>
+    <script>import 'demo-ui';</script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+// Política de privacidad y cookies. Texto base pensado para la Ley 25.326 (Argentina).
+// Conviene que lo revise un abogado o contador antes de publicar.
+import Base from '../layouts/Base.astro';
+import { NEGOCIO } from '../config/negocio';
+const actualizado = '26 de noviembre de 2026';
+---
+<Base titulo="Política de privacidad y cookies | Mundo Gas" descripcion="Qué datos guarda Mundo Gas, para qué los usa y cómo pedir que los corrijan o borren.">
+  <div class="contenedor">
+    <article class="texto-legal">
+      <nav class="migas" aria-label="Ubicación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Privacidad</span></nav>
+      <h1 class="display">Privacidad y cookies</h1>
+      <p>Última actualización: {actualizado}.</p>
+
+      <h2>Quiénes somos</h2>
+      <p>{NEGOCIO.nombre}, con local en {NEGOCIO.direccion}, {NEGOCIO.localidad}. Para cualquier consulta sobre tus datos escribinos a <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a> o por WhatsApp al {NEGOCIO.telefonoVisible}.</p>
+
+      <h2>Qué datos guardamos</h2>
+      <ul>
+        <li><strong>Cuando nos mandás un pedido o pedís un técnico:</strong> nombre, apellido, teléfono y, si los escribís, email, dirección y comentarios. También qué productos consultaste.</li>
+        <li><strong>Si comprás o te hacemos un service:</strong> qué compraste o qué se arregló, el importe, la forma de pago y la garantía.</li>
+        <li><strong>Estadísticas, solo si las aceptás:</strong> cuántas personas entran a la página, qué productos se miran y cuántos tocan WhatsApp. No guardan tu nombre, tu teléfono ni tu dirección de internet.</li>
+      </ul>
+
+      <h2>Para qué los usamos</h2>
+      <p>Para responderte, coordinar la entrega o la visita, darte la garantía y tener el historial de tus compras y services. Las estadísticas nos sirven para saber qué productos buscan más. No vendemos ni compartimos tus datos con otras empresas, y no te mandamos publicidad sin que la pidas.</p>
+
+      <h2>Cookies y datos en tu navegador</h2>
+      <table>
+        <thead><tr><th>Tipo</th><th>Para qué</th><th>¿Se puede rechazar?</th></tr></thead>
+        <tbody>
+          <tr><td>Necesarias</td><td>Recordar tu pedido armado, tus datos de contacto para no volver a escribirlos y tu elección sobre cookies.</td><td>No: sin esto la página no funciona.</td></tr>
+          <tr><td>Estadísticas</td><td>Contar visitas y clics a WhatsApp de forma anónima.</td><td>Sí. Podés cambiar tu elección cuando quieras.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><button type="button" class="btn btn--borde btn--chico" onclick="window.dispatchEvent(new CustomEvent('mg:configurar-cookies'))">Configurar cookies</button></p>
+      <p>La página no usa cookies de publicidad ni de redes sociales. Si tocás un botón de WhatsApp, se abre la aplicación de WhatsApp, que tiene su propia política de privacidad.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Podés pedirnos ver, corregir o borrar tus datos cuando quieras, sin costo, escribiendo a <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a>. Te respondemos dentro de los plazos que fija la Ley 25.326 de Protección de Datos Personales.</p>
+      <p>La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>Mientras seas cliente y durante el tiempo que exijan las normas contables y de garantía. Después los borramos o los dejamos anónimos.</p>
+    </article>
+  </div>
+</Base>

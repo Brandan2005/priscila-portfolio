@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import FormService from '../islands/FormService';
+import { MARCAS_SERVICE, SERVICIOS, NEGOCIO } from '../config/negocio';
+
+const serviceLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Service técnico de artefactos a gas',
+  provider: { '@id': new URL('/#negocio', Astro.site).href },
+  areaServed: NEGOCIO.localidad,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: SERVICIOS.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.titulo, description: s.texto } })),
+  },
+};
+---
+<Base
+  titulo="Service técnico de estufas, calefones y termotanques | Mundo Gas"
+  descripcion={`Service a domicilio de ${MARCAS_SERVICE.join(', ')} y otras marcas. Reparación de estufas, calefones, termotanques y cocinas a gas, con garantía. Pedilo por WhatsApp.`}
+  jsonld={[serviceLD]}
+>
+  <section class="service" style="padding:clamp(40px,6vw,80px) 0">
+    <div class="contenedor">
+        <nav class="migas" aria-label="Ubicación" style="color:#93a3b8"><a href="/" style="color:#b5c2d3">Inicio</a><span aria-hidden="true">/</span><span>Pedir un técnico</span></nav>
+        <h1 class="display" style="font-size:clamp(38px,5.4vw,72px)">Pedí un técnico a domicilio</h1>
+        <p class="lead" style="margin-top:18px">Service técnico de estufas, calefones, termotanques y cocinas. Vamos a tu casa, te decimos cuánto sale antes de arreglar y el trabajo tiene garantía.</p>
+        <div class="heroe__acciones">
+          <a class="btn btn--claro" href={`tel:+${NEGOCIO.whatsapp}`}>Llamar al {NEGOCIO.telefonoVisible}</a>
+        </div>
+    </div>
+    <div class="contenedor service__grid service__grid--form-primero" style="margin-top:32px">
+      <div>
+        <ul class="marcas" aria-label="Marcas">
+          {MARCAS_SERVICE.map((m) => <li>{m}</li>)}
+          <li class="otra">Otras marcas, consultá</li>
+        </ul>
+        <ul class="lista-servicios">
+          {SERVICIOS.map((s) => (
+            <li id={s.id}>
+              <img src={`/img/p/${s.ilus}.svg`} alt="" width="56" height="56" />
+              <div><h2 class="h3" style="color:#fff">{s.titulo}</h2><p>{s.texto}</p></div>
+            </li>
+          ))}
+        </ul>
+        <p class="aviso-matricula">Los trabajos sobre la instalación de gas los realiza un gasista matriculado, como exige la normativa de la distribuidora.</p>
+      </div>
+      <div style="position:sticky;top:96px"><FormService client:load /></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="seccion__cabeza"><h2 class="display h2">Cómo trabajamos</h2></div>
+      <ol class="pasos">
+        <li><h3 class="h3">Nos escribís</h3><p>Contanos qué artefacto es, la marca y qué le pasa.</p></li>
+        <li><h3 class="h3">Coordinamos la visita</h3><p>Te confirmamos día y franja horaria por WhatsApp.</p></li>
+        <li><h3 class="h3">Diagnóstico y presupuesto</h3><p>Revisamos el equipo y te decimos cuánto sale antes de empezar.</p></li>
+        <li><h3 class="h3">Reparación con garantía</h3><p>Probamos el artefacto con vos y te dejamos la garantía del trabajo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--borde" style="padding-top:clamp(40px,5vw,64px)">
+    <div class="contenedor">
+      <div class="banda-foto" style="border-color:#f3c9a6;background:#fff7f0">
+        <div class="banda-foto__icono" style="background:var(--alerta)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg></div>
+        <div>
+          <h2 class="h3">¿Hay olor a gas?</h2>
+          <p>Cerrá la llave de paso general, abrí puertas y ventanas y no prendas luces ni artefactos. Desde afuera, llamá a la guardia de emergencias de tu distribuidora de gas. Después coordinamos la reparación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

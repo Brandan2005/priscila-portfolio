@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+<rect width="800" height="560" fill="#22324A"/>
+<rect y="430" width="800" height="130" fill="#1B2533"/><rect y="430" width="800" height="8" fill="#2D3E58"/>
+<rect x="90" y="60" width="620" height="370" fill="#E6EAEF"/>
+<rect x="90" y="60" width="620" height="92" fill="#2150D6"/>
+<circle cx="168" cy="106" r="30" fill="#fff"/><path d="M140 112h56" stroke="#2150D6" stroke-width="4"/>
+<g fill="#2150D6"><path d="M154 112c-3-4-2-8 0-12 2 4 3 8 0 12z"/><path d="M164 112c-3-5-2-10 0-15 2 5 3 10 0 15z"/><path d="M174 112c-3-5-2-10 0-15 2 5 3 10 0 15z"/><path d="M184 112c-3-4-2-8 0-12 2 4 3 8 0 12z"/></g>
+<text x="220" y="124" fill="#fff" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="50" letter-spacing="-1">MUNDO GAS</text>
+<rect x="130" y="186" width="250" height="244" fill="#9DB8DE"/><rect x="420" y="186" width="250" height="160" fill="#9DB8DE"/>
+<g fill="#C9D2DD" stroke="#5B6B80" stroke-width="3"><rect x="150" y="300" width="60" height="110"/><rect x="225" y="270" width="60" height="140"/><rect x="300" y="320" width="60" height="90"/></g>
+<g fill="#F7F9FB" stroke="#5B6B80" stroke-width="3"><rect x="440" y="250" width="60" height="96"/><rect x="520" y="226" width="60" height="120"/><rect x="600" y="262" width="54" height="84"/></g>
+<rect x="420" y="360" width="250" height="70" fill="#C9D2DD"/>
+<path d="M130 186h250M420 186h250" stroke="#fff" stroke-width="4" opacity=".6"/>
+<text x="400" y="510" fill="#93A3B8" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-size="20">Acá va la foto del frente del local</text>
+</svg>

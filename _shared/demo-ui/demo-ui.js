@@ -89,6 +89,8 @@ function el(tag, attrs = {}, html = '') {
 function goTo(target) {
   if (!target) return;
   if (target.role !== undefined) setRole(target.role);
+  // algunas demos usan su propio "inicio de sesión" de prueba en sessionStorage
+  if (target.session) { try { for (const [k, v] of Object.entries(target.session)) v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} }
   persist();
   const path = target.path || '/';
   if (target.hash !== undefined) { location.hash = target.hash; if (target.role !== undefined) setTimeout(() => location.reload(), 30); return; }
@@ -126,7 +128,7 @@ function mount() {
         if (b.dataset.reset) { resetDemo(); persist(); setTimeout(() => location.reload(), 200); return; }
         const r = demo.roles[+b.dataset.i];
         menu.remove();
-        goTo({ role: r.role ?? null, path: r.path, hash: r.hash });
+        goTo({ role: r.role ?? null, path: r.path, hash: r.hash, session: r.session });
       });
       document.body.appendChild(menu);
       setTimeout(() => document.addEventListener('click', function close(e) { if (!menu.contains(e.target)) { menu.remove(); document.removeEventListener('click', close); } }), 0);

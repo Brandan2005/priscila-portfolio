@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Hornalla from '../components/Hornalla.astro';
+import Destacados from '../islands/Destacados';
+import FormService from '../islands/FormService';
+import { IcoBuscar, IcoCamara, IcoWhatsApp, IcoMapa } from '../components/Iconos';
+import { PRODUCTOS, RUBROS } from '../lib/catalogo';
+import { NEGOCIO, MARCAS_SERVICE, SERVICIOS } from '../config/negocio';
+
+const total = PRODUCTOS.length.toLocaleString('es-AR');
+const porRubro = Object.fromEntries(RUBROS.map((r) => [r.id, PRODUCTOS.filter((p) => p.r === r.id).length]));
+const waFoto = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent('Hola Mundo Gas, les mando la foto de un repuesto para saber si lo tienen.')}`;
+
+const preguntas = [
+  { p: '¿Cómo compro?', r: 'Armás tu consulta en la tienda y la mandás por WhatsApp. Te confirmamos stock y total, pagás por transferencia y retirás en el local o coordinamos el envío.' },
+  { p: '¿Por qué no se paga en la página?', r: 'Para que el precio te llegue sin recargos. Las plataformas de pago cobran una comisión que en repuestos chicos se come el precio, por eso trabajamos con transferencia o efectivo en el local.' },
+  { p: '¿Hacen envíos?', r: `${NEGOCIO.zonaEnvios}. Los repuestos chicos se pueden enviar. Los artefactos grandes se retiran en el local: cada producto lo indica. Escribinos con tu dirección y te pasamos el costo antes de confirmar.` },
+  { p: '¿Los artefactos incluyen la instalación?', r: 'Algunos sí. En cada producto dice "Instalación incluida" cuando la instalación la hace nuestro técnico sin costo extra.' },
+  { p: 'No me llevo bien con la página, ¿cómo hago?', r: `Llamanos al ${NEGOCIO.telefonoVisible} o escribinos por WhatsApp contándonos qué necesitás, y lo hacemos por vos.` },
+  { p: '¿Cómo sé qué repuesto necesito?', r: 'Mandanos por WhatsApp una foto de la pieza y, si podés, de la etiqueta del artefacto con la marca y el modelo. Con eso te decimos cuál es.' },
+  { p: '¿No encuentro el producto en la lista?', r: 'La tienda muestra parte de lo que tenemos y conseguimos repuestos de otras marcas. Consultanos igual por WhatsApp.' },
+  { p: '¿Venden a gasistas e instaladores?', r: 'Sí. Si comprás seguido, avisanos por WhatsApp y te pasamos las condiciones.' },
+];
+const faqLD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })),
+};
+---
+<Base
+  titulo="Mundo Gas | Repuestos de gas y service de estufas, calefones y termotanques"
+  descripcion={`Más de ${total} repuestos para cocinas, calefones, estufas y termotanques. Service técnico de Orbis, Volcán, Longvie, Domec, Emegé y Eskabe. Consultá por WhatsApp.`}
+  jsonld={[faqLD]}
+>
+  <section class="heroe">
+    <div class="contenedor heroe__grid">
+      <div class="heroe__texto">
+        <h1 class="display">Todo para que tu gas vuelva a encender</h1>
+        <p class="lead">
+          Vendemos repuestos y artefactos a gas, y vamos a tu casa a arreglarlos. Elegí qué necesitás:
+        </p>
+        <div class="caminos">
+          <a class="camino" href="/tienda/">
+            <img src="/img/p/perilla.svg" alt="" width="64" height="64" />
+            <strong>Comprar repuestos o artefactos</strong>
+            <span>Para tu cocina, calefón, estufa o termotanque.</span>
+          </a>
+          <a class="camino camino--service" href="/service/">
+            <img src="/img/p/herramienta.svg" alt="" width="64" height="64" />
+            <strong>Pedir un técnico a domicilio</strong>
+            <span>Arreglamos e instalamos artefactos a gas.</span>
+          </a>
+        </div>
+        <form class="buscador" action="/tienda/" method="get" role="search">
+          <IcoBuscar />
+          <label class="sr-only" for="q">Buscar repuestos</label>
+          <input id="q" name="q" type="search" placeholder="Buscá por repuesto, marca o código" autocomplete="off" />
+          <button class="btn btn--chico" type="submit">Buscar</button>
+        </form>
+        <p class="buscador__ayuda">¿Ya sabés qué repuesto buscás? Escribilo arriba. Lo más buscado: <a href="/tienda/?q=termocupla">termocupla</a>, <a href="/tienda/?q=membrana">membrana de calefón</a>, <a href="/tienda/?q=perilla longvie">perilla Longvie</a></p>
+      </div>
+      <Hornalla />
+    </div>
+  </section>
+
+  <section class="seccion seccion--borde" aria-labelledby="t-rubros" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <div>
+          <h2 class="display h2" id="t-rubros">Buscá por artefacto</h2>
+          <p class="lead">Cada cajón tiene los repuestos de ese artefacto, ordenados como en el mostrador.</p>
+        </div>
+        <a class="link-flecha" href="/tienda/">Ver todo el catálogo</a>
+      </div>
+      <div class="cajonera">
+        {RUBROS.map((r) => (
+          <a class="cajon" href={`/tienda/${r.id}/`}>
+            <span class="cajon__etiqueta">{r.corto}</span>
+            <img src={`/img/p/${r.ilus}.svg`} alt="" width="88" height="88" loading="lazy" />
+            <span class="cajon__pie"><span class="num">{porRubro[r.id].toLocaleString('es-AR')} productos</span><span class="cajon__tirador" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-dest" style="padding-top:0">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <div>
+          <h2 class="display h2" id="t-dest">Destacados de la semana</h2>
+          <p class="lead">Promos y novedades que elige el local.</p>
+        </div>
+      </div>
+      <Destacados client:visible />
+      <div class="banda-foto" style="margin-top:40px">
+        <div class="banda-foto__icono"><IcoCamara /></div>
+        <div>
+          <h3 class="h3">¿No sabés cómo se llama la pieza?</h3>
+          <p>Sacale una foto y mandanosla junto con la marca del artefacto. Te decimos cuál es y si la tenemos.</p>
+        </div>
+        <a class="btn btn--wa" href={waFoto} target="_blank" rel="noopener" data-wa><IcoWhatsApp />Mandar foto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion service" id="service" aria-labelledby="t-service">
+    <div class="contenedor service__grid">
+      <div>
+        <h2 class="display h2" id="t-service">¿Se te rompió algo? Te mandamos un técnico</h2>
+        <p class="lead" style="margin-top:16px">Arreglamos e instalamos estufas, calefones, termotanques y cocinas en tu casa. Trabajamos con todas las marcas.</p>
+        <ol class="pasos-simples">
+          <li><b>1</b>Contanos qué hay que arreglar, acá al lado o por teléfono.</li>
+          <li><b>2</b>Te respondemos para acordar el día.</li>
+          <li><b>3</b>El técnico va a tu casa, te dice cuánto sale y lo arregla.</li>
+        </ol>
+        <ul class="marcas" aria-label="Marcas">
+          {MARCAS_SERVICE.map((m) => <li>{m}</li>)}
+          <li class="otra">Otras marcas, consultá</li>
+        </ul>
+        <a class="link-flecha" href="/service/" style="margin-top:20px;color:#fff">Ver todo lo que hacemos</a>
+      </div>
+      <FormService client:visible />
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas" aria-labelledby="t-pasos">
+    <div class="contenedor">
+      <div class="seccion__cabeza">
+        <div>
+          <h2 class="display h2" id="t-pasos">Cómo comprar</h2>
+          <p class="lead">Sin registrarte y sin pagar en la web.</p>
+        </div>
+      </div>
+      <ol class="pasos">
+        <li><h3 class="h3">Elegí lo que necesitás</h3><p>Tocá "Agregar" en cada producto. Se va sumando a "Mi pedido", arriba a la derecha.</p></li>
+        <li><h3 class="h3">Mandalo por WhatsApp</h3><p>Ponés tu nombre y teléfono y se escribe el mensaje solo. Te confirmamos si hay stock y el total.</p></li>
+        <li><h3 class="h3">Pagá por transferencia</h3><p>Te pasamos el alias. También podés pagar en efectivo en el local.</p></li>
+        <li><h3 class="h3">Retirá o recibí</h3><p>Pasás por el local o te lo llevamos. Los artefactos grandes se retiran en el local, y algunos incluyen la instalación.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--borde" id="local" aria-labelledby="t-local">
+    <div class="contenedor">
+      <div class="local">
+        <div class="local__foto">
+          <img src="/img/local.svg" alt="Frente del local de Mundo Gas" loading="lazy" />
+        </div>
+        <div class="local__datos">
+          <h2 class="display h2" id="t-local" style="font-size:clamp(28px,3.2vw,40px)">Vení al local</h2>
+          <dl>
+            <div><dt>Dirección</dt><dd>{NEGOCIO.direccion}, {NEGOCIO.localidad}</dd></div>
+            {NEGOCIO.horarios.map((h) => <div><dt>{h.dias}</dt><dd>{h.horas}</dd></div>)}
+            <div><dt>WhatsApp</dt><dd>{NEGOCIO.telefonoVisible}</dd></div>
+          </dl>
+          <a class="btn btn--borde" href={NEGOCIO.mapaUrl} target="_blank" rel="noopener"><IcoMapa />Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-faq" style="padding-top:0">
+    <div class="contenedor">
+      <h2 class="display h2" id="t-faq" style="margin-bottom:20px">Preguntas frecuentes</h2>
+      <div class="faq">
+        {preguntas.map((x) => (<details><summary>{x.p}</summary><p>{x.r}</p></details>))}
+      </div>
+    </div>
+  </section>
+</Base>

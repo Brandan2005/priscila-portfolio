@@ -1,0 +1,8 @@
+---
+import PaginaTienda from '../../components/PaginaTienda.astro';
+import { RUBROS, type RubroId } from '../../lib/catalogo';
+
+export const getStaticPaths = () => RUBROS.map((r) => ({ params: { rubro: r.id } }));
+const { rubro } = Astro.params as { rubro: RubroId };
+---
+<PaginaTienda rubro={rubro} />

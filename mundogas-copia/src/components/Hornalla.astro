@@ -1,0 +1,86 @@
+---
+// Quemador en perspectiva que "se enciende" al cargar la portada: chispa, después la corona de llamas.
+const cx = 260, cy = 300, rx = 150, ry = 62;
+const N = 26;
+const llamas = Array.from({ length: N }, (_, i) => {
+  const a = (i / N) * Math.PI * 2;
+  const x = cx + rx * Math.cos(a);
+  const y = cy + ry * Math.sin(a);
+  const prof = (Math.sin(a) + 1) / 2; // 0 atrás, 1 adelante
+  const h = 70 + prof * 44;
+  const w = 16 + prof * 7;
+  const orden = Math.round(((Math.atan2(Math.sin(a), Math.cos(a)) + Math.PI) / (Math.PI * 2)) * N);
+  return { x, y, h, w, atras: Math.sin(a) < 0, i: orden };
+});
+const llama = (l: (typeof llamas)[number]) =>
+  `M${l.x} ${l.y} C${l.x - l.w} ${l.y - l.h * 0.42} ${l.x - l.w * 0.25} ${l.y - l.h * 0.72} ${l.x} ${l.y - l.h} C${l.x + l.w * 0.25} ${l.y - l.h * 0.72} ${l.x + l.w} ${l.y - l.h * 0.42} ${l.x} ${l.y}Z`;
+const nucleo = (l: (typeof llamas)[number]) =>
+  `M${l.x} ${l.y} C${l.x - l.w * 0.5} ${l.y - l.h * 0.25} ${l.x - l.w * 0.15} ${l.y - l.h * 0.42} ${l.x} ${l.y - l.h * 0.5} C${l.x + l.w * 0.15} ${l.y - l.h * 0.42} ${l.x + l.w * 0.5} ${l.y - l.h * 0.25} ${l.x} ${l.y}Z`;
+---
+<div class="hornalla" id="hornalla" aria-hidden="true">
+  <svg viewBox="0 0 520 520">
+    <defs>
+      <radialGradient id="h-glow" cx="50%" cy="52%" r="50%">
+        <stop offset="0" stop-color="#3D7BFF" stop-opacity=".42" />
+        <stop offset="1" stop-color="#3D7BFF" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="h-llama" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#1D46D8" />
+        <stop offset=".55" stop-color="#3D7BFF" />
+        <stop offset="1" stop-color="#A9C8FF" stop-opacity=".2" />
+      </linearGradient>
+      <linearGradient id="h-alu" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#9AA6B5" /><stop offset=".45" stop-color="#E8EDF2" /><stop offset="1" stop-color="#8592A3" />
+      </linearGradient>
+      <linearGradient id="h-tapa" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3B4859" /><stop offset="1" stop-color="#151E2B" />
+      </linearGradient>
+    </defs>
+
+    <ellipse class="resplandor" cx="260" cy="270" rx="250" ry="190" fill="url(#h-glow)" />
+
+    <!-- Plancha enlozada -->
+    <ellipse cx="260" cy="372" rx="250" ry="128" fill="#1B2533" />
+    <ellipse cx="260" cy="360" rx="250" ry="128" fill="#243246" />
+    <!-- Rejilla -->
+    <g stroke="#0F1722" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M30 350 L190 318" /><path d="M490 350 L330 318" /><path d="M260 480 L260 400" /><path d="M110 440 L196 384" /><path d="M410 440 L324 384" />
+    </g>
+
+    <!-- Base del quemador -->
+    <path d={`M${cx - 168} ${cy + 8} v24 a168 70 0 0 0 336 0 v-24`} fill="url(#h-alu)" />
+    <ellipse cx={cx} cy={cy + 8} rx="168" ry="70" fill="#D5DCE4" />
+    <ellipse cx={cx} cy={cy + 4} rx="156" ry="63" fill="#B9C3CF" />
+
+    {llamas.filter((l) => l.atras).map((l) => (
+      <g class="ll" style={`--i:${l.i}`}>
+        <path d={llama(l)} fill="url(#h-llama)" />
+        <path d={nucleo(l)} fill="#A9C8FF" opacity=".75" />
+      </g>
+    ))}
+
+    <!-- Tapa -->
+    <path d={`M${cx - 132} ${cy - 10} v14 a132 52 0 0 0 264 0 v-14`} fill="#151E2B" />
+    <ellipse cx={cx} cy={cy - 10} rx="132" ry="52" fill="url(#h-tapa)" />
+    <ellipse cx={cx - 30} cy={cy - 24} rx="60" ry="15" fill="#fff" opacity=".07" />
+
+    {llamas.filter((l) => !l.atras).map((l) => (
+      <g class="ll" style={`--i:${l.i}`}>
+        <path d={llama(l)} fill="url(#h-llama)" />
+        <path d={nucleo(l)} fill="#A9C8FF" opacity=".75" />
+      </g>
+    ))}
+
+    <!-- Bujía y chispa -->
+    <rect x="424" y="318" width="14" height="44" rx="5" fill="#F4F6F9" />
+    <g class="chispa" style="transform-origin:431px 314px">
+      <path d="M431 314 l-10 -14 l8 2 l-6 -14 l14 18 l-8 -2 z" fill="#FFB65C" />
+    </g>
+  </svg>
+</div>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const h = document.getElementById('hornalla');
+    if (h) requestAnimationFrame(() => h.setAttribute('data-on', '1'));
+  });
+</script>
