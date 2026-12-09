@@ -1,7 +1,7 @@
 // firebase/app simulado
 const apps = [];
 export function initializeApp(options = {}, name = '[DEFAULT]') {
-  const app = { name, options: {}, automaticDataCollectionEnabled: false };
+  const app = { name, options: { ...options }, automaticDataCollectionEnabled: false };
   apps.push(app);
   return app;
 }

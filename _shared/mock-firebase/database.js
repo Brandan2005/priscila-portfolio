@@ -1,10 +1,11 @@
 // firebase/database (Realtime Database) simulado sobre un árbol JSON local.
+import { getApp } from './app.js';
 import { getState, notify, subscribe, clone, autoId } from './core.js';
 
 const SENTINEL = '__rtdb_sentinel__';
 const split = (p) => String(p || '').split('/').filter(Boolean);
 
-export function getDatabase() { return { type: 'database-demo' }; }
+export function getDatabase(app) { return { type: 'database-demo', app: app || getApp() }; }
 export function connectDatabaseEmulator() {}
 export function goOffline() {}
 export function goOnline() {}
@@ -179,6 +180,7 @@ export function onValue(r, cb, errOrOpts, maybeOpts) {
   queueMicrotask(run);
   if (opts && opts.onlyOnce) return () => {};
   const unsub = subscribe(run);
+  subs.set(unsub, [unsub]); // permite off(ref, 'value', unsubscribe)
   const list = subs.get(cb) || [];
   list.push(unsub); subs.set(cb, list);
   return unsub;

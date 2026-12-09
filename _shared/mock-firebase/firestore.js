@@ -1,4 +1,5 @@
 // firebase/firestore simulado. Documentos guardados en un mapa plano "coleccion/doc[/sub/doc]".
+import { getApp } from './app.js';
 import { getState, notify, subscribe, clone, autoId, normalize, Timestamp } from './core.js';
 
 export { Timestamp };
@@ -6,7 +7,8 @@ const S = '__fs_sentinel__';
 const segs = (p) => String(p || '').split('/').filter(Boolean);
 const docs = () => getState().fs;
 
-export function getFirestore() { return { type: 'firestore-demo' }; }
+let fsInstance;
+export function getFirestore(app) { return (fsInstance ||= { type: 'firestore-demo', app: app || getApp() }); }
 export function initializeFirestore() { return getFirestore(); }
 export function connectFirestoreEmulator() {}
 export async function enableIndexedDbPersistence() {}

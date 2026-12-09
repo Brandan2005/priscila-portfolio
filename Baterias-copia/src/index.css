@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Anton&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-inter overflow-x-hidden;
+    background-color: #f8faff;
+    color: #0f172a;
+  }
+
+  ::selection { @apply bg-brand-500 text-white; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { @apply bg-brand-400 rounded-full; }
+}
+
+/* ─── LANDING — always light ─────────────────────────────────────────────── */
+@layer components {
+  /* Layout */
+  .landing-root {
+    @apply bg-white text-slate-900;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl
+           bg-brand-500 text-white font-semibold text-sm
+           hover:bg-brand-600 active:bg-brand-700
+           transition-all duration-200 shadow-md hover:shadow-lg
+           hover:-translate-y-0.5;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl
+           border border-brand-200 text-brand-600 font-semibold text-sm
+           hover:bg-brand-50 hover:border-brand-300
+           transition-all duration-200;
+  }
+
+  /* Cards */
+  .card-light {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  /* Inputs */
+  .input-light {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white
+           text-slate-900 placeholder-slate-400 text-sm
+           focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100
+           transition-all duration-200;
+  }
+
+  /* Section labels */
+  .section-label {
+    @apply inline-block px-4 py-1.5 rounded-full
+           bg-brand-50 border border-brand-100
+           text-brand-600 text-xs font-semibold tracking-widest uppercase;
+  }
+
+  .section-heading-light {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight;
+  }
+
+  .section-sub-light {
+    @apply text-base md:text-lg text-slate-500 font-light max-w-2xl;
+  }
+
+  /* ─── ADMIN panel ───────────────────────────────────────────────────────── */
+  .admin-root {
+    /* Light mode (default) */
+    --adm-bg:       #f1f5f9;
+    --adm-surface:  #ffffff;
+    --adm-surface2: #f8fafc;
+    --adm-border:   rgba(0,0,0,0.08);
+    --adm-text:     #0f172a;
+    --adm-muted:    #64748b;
+    --adm-topbar:   rgba(255,255,255,0.9);
+  }
+
+  .admin-root.dark {
+    --adm-bg:       #070c1a;
+    --adm-surface:  rgba(13,20,38,0.95);
+    --adm-surface2: rgba(20,28,48,0.7);
+    --adm-border:   rgba(255,255,255,0.07);
+    --adm-text:     #f1f5f9;
+    --adm-muted:    rgba(255,255,255,0.45);
+    --adm-topbar:   rgba(7,12,26,0.95);
+  }
+
+  /* Admin shared button/input using CSS vars */
+  .adm-btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-brand-500 text-white font-semibold text-sm
+           hover:bg-brand-600 transition-all duration-200;
+  }
+
+  .adm-badge {
+    @apply px-2 py-0.5 rounded-full text-xs font-semibold;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-500 to-cyan-500 bg-clip-text text-transparent;
+  }
+
+  /* Grain animation for hero */
+  .hero-grain {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    animation: grain 0.5s steps(1) infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ─── Hero carousel transitions ─────────────────────────────────────────── */
+.hero-bg-transition {
+  transition: background 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  10%     { transform: translate(-5%,-10%); }
+  30%     { transform: translate(7%,-25%); }
+  50%     { transform: translate(-15%,10%); }
+  70%     { transform: translate(0%,15%); }
+  90%     { transform: translate(-10%,10%); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-10px); }
+}
+
+/* ─── Recharts dark overrides (admin) ───────────────────────────────────── */
+.dark .recharts-default-tooltip {
+  background: rgba(10,15,30,0.95) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 12px !important;
+}
+.dark .recharts-tooltip-label { color: #f1f5f9 !important; }
+
+/* Select arrow styling */
+select option { background: #1e293b; color: #f1f5f9; }
+.admin-root:not(.dark) select option { background: #ffffff; color: #0f172a; }

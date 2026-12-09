@@ -1,6 +1,7 @@
 // firebase/auth simulado: no hay contraseñas ni cuentas reales.
 // El "usuario actual" sale del rol elegido en el selector de la demo (Cliente / Empleado / Admin).
 import { getRole, setRole, config, autoId } from './core.js';
+import { getApp } from './app.js';
 
 const listeners = new Set();
 function buildUser(role) {
@@ -24,6 +25,7 @@ function buildUser(role) {
 const auth = {
   get currentUser() { return buildUser(getRole()); },
   languageCode: 'es', settings: {}, name: '[DEFAULT]',
+  get app() { return getApp(); },
   onAuthStateChanged: (cb) => onAuthStateChanged(auth, cb),
   signOut: () => signOut(auth),
   authStateReady: async () => {},

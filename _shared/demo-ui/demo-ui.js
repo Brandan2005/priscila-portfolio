@@ -13,7 +13,7 @@ const PORTFOLIO_URL = demo.portfolioUrl || 'https://priscila-portfolio.web.app';
 (function guardNetwork() {
   if (typeof window === 'undefined' || window.__demoGuard) return;
   window.__demoGuard = true;
-  const okHosts = ['apis.datos.gob.ar', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
+  const okHosts = ['apis.datos.gob.ar', 'dolarapi.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
   const origFetch = window.fetch.bind(window);
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
