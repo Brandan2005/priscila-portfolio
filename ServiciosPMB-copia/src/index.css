@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ─────────────────────────────────── */
+:root {
+  --brand-orange: #f97316;
+  --brand-orange-dark: #ea6c0a;
+  --dark-900: #0a0a0f;
+  --dark-800: #111118;
+  --dark-700: #1a1a26;
+  --dark-600: #242436;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+/* ── Glass Morphism ─────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-orange {
+  background: rgba(249, 115, 22, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+/* ── Gradient Text ──────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316, #fb923c, #fed7aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effect ────────────────────────────────────── */
+.glow-orange {
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.3), 0 0 60px rgba(249, 115, 22, 0.1);
+}
+
+/* ── Grid Background ────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(249,115,22,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Form Inputs ────────────────────────────────────── */
+.form-input {
+  @apply w-full bg-white border border-gray-300 rounded-xl px-4 py-3 
+         text-slate-800 placeholder-slate-400 text-sm outline-none
+         transition-all duration-200 
+         focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
+         dark:bg-dark-700 dark:border-white/10 dark:text-white dark:placeholder-white/30
+         dark:focus:border-brand-500 dark:focus:ring-brand-500/20;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-slate-700 dark:text-white/70 mb-1.5;
+}
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white font-semibold 
+         px-6 py-3 rounded-xl transition-all duration-200 
+         hover:shadow-lg hover:shadow-blue-600/25 dark:hover:shadow-brand-500/25 
+         active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-white font-medium 
+         px-5 py-2.5 rounded-xl border border-gray-200 dark:border-white/10 
+         transition-all duration-200;
+}
+
+.btn-ghost {
+  @apply text-slate-500 hover:text-slate-800 hover:bg-slate-100 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/5 
+         px-3 py-1.5 rounded-lg text-sm transition-all duration-150;
+}
+
+/* ── Cards ──────────────────────────────────────────── */
+.card {
+  @apply bg-white border border-gray-200 dark:bg-dark-700 dark:border-white/10 rounded-2xl 
+         transition-all duration-300 hover:border-blue-500/30 dark:hover:border-brand-500/30;
+}
+
+/* ── Status Badges ──────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-pendiente   { @apply bg-yellow-100 text-yellow-700 border border-yellow-200 dark:bg-yellow-500/15 dark:text-yellow-400 dark:border-yellow-500/30; }
+.badge-agendado    { @apply bg-blue-100   text-blue-700   border border-blue-200 dark:bg-blue-500/15   dark:text-blue-400   dark:border-blue-500/30; }
+.badge-en-proceso  { @apply bg-orange-100 text-orange-700 border border-orange-200 dark:bg-orange-500/15 dark:text-orange-400 dark:border-orange-500/30; }
+.badge-finalizado  { @apply bg-green-100  text-green-700  border border-green-200 dark:bg-green-500/15  dark:text-green-400  dark:border-green-500/30; }
+.badge-cancelado   { @apply bg-red-100    text-red-700    border border-red-200 dark:bg-red-500/15    dark:text-red-400    dark:border-red-500/30; }
+
+/* ── Table ──────────────────────────────────────────── */
+.table-wrapper {
+  @apply overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-transparent shadow-sm dark:shadow-none;
+}
+
+.data-table {
+  @apply w-full text-sm text-left min-w-[800px];
+}
+
+.data-table thead tr {
+  @apply bg-slate-50 dark:bg-dark-600 border-b border-gray-200 dark:border-white/10;
+}
+
+.data-table thead th {
+  @apply px-4 py-3 text-xs font-semibold text-slate-500 dark:text-white/50 uppercase tracking-wider whitespace-nowrap;
+}
+
+.data-table tbody tr {
+  @apply border-b border-gray-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors;
+}
+
+.data-table tbody td {
+  @apply px-4 py-3 text-slate-700 dark:text-white/80 whitespace-nowrap;
+}
+
+/* ── React Big Calendar Overrides ───────────────────── */
+.rbc-calendar {
+  font-family: 'Outfit', sans-serif !important;
+  background: transparent !important;
+}
+.dark .rbc-calendar {
+  color: #f1f5f9 !important;
+}
+.rbc-calendar {
+  color: #1e293b !important;
+}
+
+
+.rbc-toolbar {
+  margin-bottom: 1.5rem !important;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rbc-toolbar button {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+  border-radius: 8px !important;
+  font-family: 'Outfit', sans-serif !important;
+  padding: 6px 14px !important;
+  transition: all 0.2s !important;
+}
+.dark .rbc-toolbar button {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #f1f5f9 !important;
+}
+
+.rbc-toolbar button:hover {
+  background: #e0f2fe !important;
+  border-color: #bae6fd !important;
+  color: #0284c7 !important;
+}
+.dark .rbc-toolbar button:hover {
+  background: rgba(37,99,235,0.15) !important;
+  border-color: rgba(37,99,235,0.4) !important;
+  color: #3b82f6 !important;
+}
+
+.rbc-toolbar button.rbc-active {
+  background: #bae6fd !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
+}
+.dark .rbc-toolbar button.rbc-active {
+  background: rgba(37,99,235,0.2) !important;
+  border-color: rgba(37,99,235,0.5) !important;
+  color: #60a5fa !important;
+}
+
+.rbc-toolbar-label {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  text-transform: capitalize !important;
+}
+.dark .rbc-toolbar-label {
+  color: #f1f5f9 !important;
+}
+
+.rbc-month-view,
+.rbc-time-view {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+.dark .rbc-month-view,
+.dark .rbc-time-view {
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+.rbc-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #64748b !important;
+  font-weight: 600 !important;
+  padding: 10px 0 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+.dark .rbc-header {
+  background: rgba(36,36,54,0.8) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  color: #94a3b8 !important;
+}
+
+.rbc-month-row {
+  border-top: 1px solid #f1f5f9 !important;
+}
+.dark .rbc-month-row {
+  border-top: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+.rbc-day-bg {
+  background: #ffffff !important;
+  border-left: 1px solid #f1f5f9 !important;
+}
+.dark .rbc-day-bg {
+  background: rgba(17,17,24,0.6) !important;
+  border-left: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+.rbc-day-bg:hover {
+  background: #f8fafc !important;
+}
+.dark .rbc-day-bg:hover {
+  background: rgba(255,255,255,0.02) !important;
+}
+
+.rbc-off-range-bg {
+  background: #f1f5f9 !important;
+}
+.dark .rbc-off-range-bg {
+  background: rgba(10,10,15,0.8) !important;
+}
+
+.rbc-today {
+  background: #eff6ff !important;
+}
+.dark .rbc-today {
+  background: rgba(37,99,235,0.08) !important;
+}
+
+.rbc-date-cell {
+  color: #64748b !important;
+  padding: 4px 8px !important;
+  font-size: 0.8rem !important;
+}
+.dark .rbc-date-cell {
+  color: rgba(241,245,249,0.7) !important;
+}
+
+.rbc-date-cell.rbc-now {
+  color: #2563eb !important;
+  font-weight: 700 !important;
+}
+.dark .rbc-date-cell.rbc-now {
+  color: #3b82f6 !important;
+}
+
+.rbc-event {
+  border-radius: 6px !important;
+  border: none !important;
+  padding: 2px 6px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.rbc-show-more {
+  color: #f97316 !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+}
