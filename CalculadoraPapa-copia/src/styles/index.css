@@ -1,0 +1,383 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/instrument-sans/wdth.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Tokens — ver DESIGN.md */
+@theme {
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-copper: var(--copper);
+  --color-copper-deep: var(--copper-deep);
+  --color-copper-wash: var(--copper-wash);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-wash: var(--ok-wash);
+  --color-warn-wash: var(--warn-wash);
+  --color-bad-wash: var(--bad-wash);
+  --color-rail: var(--rail);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --paper: #f7f4ee;
+  --surface: #fffdf9;
+  --ink: #1c1a17;
+  --ink-2: #6b645a;
+  --ink-3: #9a9285;
+  --line: #e5dfd4;
+  --copper: #b5582a;
+  --copper-deep: #8e3f18;
+  --copper-wash: #f4e3d7;
+  --ok: #2f7d4f;
+  --warn: #b07d0f;
+  --bad: #b83a2e;
+  --ok-wash: #e3efe6;
+  --warn-wash: #f6ecd2;
+  --bad-wash: #f5dfdb;
+  --rail: #1c1a17;
+  /* Serie categórica para años (validada con el script de dataviz) */
+  --s0: #b5582a;
+  --s1: #1f6aa5;
+  --s2: #7c8a1e;
+  --s3: #8a3f9e;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --paper: #15130f;
+  --surface: #1e1b17;
+  --ink: #f1ece3;
+  --ink-2: #b3aa9c;
+  --ink-3: #7d7569;
+  --line: #34302a;
+  --copper: #e07a43;
+  --copper-deep: #f09a68;
+  --copper-wash: #3a2619;
+  --ok: #5cb87f;
+  --warn: #e0ad3a;
+  --bad: #e8695b;
+  --ok-wash: #1d3326;
+  --warn-wash: #3a2f14;
+  --bad-wash: #3d1f1b;
+  --rail: #0e0d0a;
+  --s0: #d06a33;
+  --s1: #3a8ad0;
+  --s2: #869530;
+  --s3: #a866c2;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+@layer components {
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.plate {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.field {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 15px;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.field:focus {
+  border-color: var(--copper);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--copper) 22%, transparent);
+}
+.field[type='number'] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.field::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+[data-theme='dark'] .field::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--copper) 45%, transparent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--copper);
+  color: #fffaf5;
+}
+.btn-primary:hover {
+  background: var(--copper-deep);
+}
+[data-theme='dark'] .btn-primary {
+  color: #1a120c;
+}
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  border-color: var(--ink-3);
+}
+.btn-ghost {
+  color: var(--ink-2);
+}
+.btn-ghost:hover {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Rayado para descansos en la línea de turno */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--ink-3) 45%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+}
+
+/* Quitar flechas de inputs numéricos */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Recharts: tipografía */
+.recharts-text {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+.recharts-cartesian-grid line {
+  stroke: var(--line);
+}
+
+/* Selects nativos con flecha propia (los que quedan: unidad, motivos) */
+@layer components {
+  select.field,
+  select.field-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239a9285' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ───────── Impresión: planilla del mes en A4 horizontal ───────── */
+.solo-impresion {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body > *:not(.solo-impresion) {
+    display: none !important;
+  }
+  .solo-impresion {
+    display: block;
+    color: #111;
+    font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+    font-size: 8pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .solo-impresion * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .imp-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 6mm;
+    margin-bottom: 3mm;
+    border-bottom: 0.5mm solid #111;
+    padding-bottom: 2mm;
+  }
+  .imp-titulo {
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+  }
+  .imp-sub {
+    margin-top: 1mm;
+    font-size: 8pt;
+    color: #333;
+  }
+  .imp-codigo {
+    display: flex;
+    gap: 3mm;
+    white-space: nowrap;
+    font-size: 9pt;
+    font-weight: 700;
+    border: 0.3mm solid #111;
+    padding: 1mm 2.5mm;
+  }
+  /* Pie de auditoría (fila lila debajo de la tabla, como en el Excel original) */
+  .imp-documento {
+    break-inside: avoid;
+    margin-top: 1.5mm;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.2mm 6mm;
+    background: #ccccff;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #111;
+  }
+  .imp-tabla {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .imp-tabla th,
+  .imp-tabla td {
+    border: 0.2mm solid #999;
+    text-align: center;
+    padding: 0.8mm 0.3mm;
+    height: 5.6mm;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .imp-tabla thead th {
+    background: #eee;
+    font-weight: 700;
+  }
+  .imp-tabla thead {
+    display: table-header-group;
+  }
+  .imp-tabla tr {
+    break-inside: avoid;
+  }
+  .imp-tabla tfoot td {
+    background: #f4f4f4;
+    font-weight: 600;
+    border-top: 0.4mm solid #111;
+  }
+  .imp-izq {
+    text-align: left !important;
+    padding-left: 1.5mm !important;
+  }
+  .imp-nombre {
+    text-overflow: ellipsis;
+  }
+  .imp-gris {
+    color: #777;
+  }
+  .imp-pie {
+    margin-top: 3mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    font-size: 7.5pt;
+    break-inside: avoid;
+  }
+  .imp-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+    align-items: center;
+  }
+  .imp-leyenda i {
+    display: inline-block;
+    width: 4mm;
+    height: 3mm;
+    border: 0.2mm solid #999;
+    vertical-align: middle;
+  }
+  .imp-firma {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
