@@ -13,7 +13,7 @@ const PORTFOLIO_URL = demo.portfolioUrl || 'https://priscila-portfolio.web.app';
 (function guardNetwork() {
   if (typeof window === 'undefined' || window.__demoGuard) return;
   window.__demoGuard = true;
-  const okHosts = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
+  const okHosts = ['apis.datos.gob.ar', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];
   const origFetch = window.fetch.bind(window);
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
@@ -49,7 +49,7 @@ html.pb-demo-on body{padding-top:34px !important}
 #pb-role-menu small{display:block;color:#7a7397;font-size:12px;margin-top:2px}
 #pb-role-menu .pb-reset{color:#9b2c5a;font-size:13px;border-top:1px solid #eee;margin-top:6px;border-radius:0 0 10px 10px}
 #pb-pimbi-btn{position:fixed;left:16px;bottom:16px;z-index:2147483000;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;padding:0;
-  background:radial-gradient(circle at 35% 30%,#b9a4ff,#7b5cff 60%,#5a3fd6);box-shadow:0 8px 24px rgba(90,63,214,.45);transition:transform .2s}
+  background:#fff7e6;box-shadow:0 8px 24px rgba(232,150,43,.45);transition:transform .2s}
 #pb-pimbi-btn:hover{transform:scale(1.07) rotate(-4deg)}
 #pb-pimbi-btn .pb-hint{position:absolute;left:72px;bottom:16px;background:#fff;color:#2d2250;font:600 12.5px system-ui,sans-serif;padding:7px 11px;border-radius:12px 12px 12px 3px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.15);animation:pbfloat 2.6s ease-in-out infinite}
 @keyframes pbfloat{50%{transform:translateY(-4px)}}
@@ -76,7 +76,8 @@ html.pb-demo-on body{padding-top:34px !important}
 ${demo.extraCss || ''}
 `;
 
-const PIMBI_SVG = `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><ellipse cx="32" cy="36" rx="19" ry="17" fill="#fff" opacity=".95"/><circle cx="25" cy="34" r="3.4" fill="#2d2250"/><circle cx="39" cy="34" r="3.4" fill="#2d2250"/><circle cx="26.2" cy="32.8" r="1.1" fill="#fff"/><circle cx="40.2" cy="32.8" r="1.1" fill="#fff"/><path d="M27 41.5q5 4 10 0" stroke="#2d2250" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="40" r="2.6" fill="#ffb3cf" opacity=".8"/><circle cx="44" cy="40" r="2.6" fill="#ffb3cf" opacity=".8"/><path d="M32 19v-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="11" r="3.4" fill="#ffd66b"/></svg>`;
+// Pimbi: la mascota de PMB (misma que en pmbdesarrolloweb.com.ar)
+const PIMBI_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="64" height="64" aria-hidden="true"><path d="M60 26 C58 14 48 8 36 10 C38 22 46 28 60 26 Z" fill="#2FA37C"/><path d="M60 26 C62 16 70 10 82 12 C80 22 72 28 60 26 Z" fill="#46C296"/><circle cx="60" cy="70" r="44" fill="#E8962B"/><circle cx="60" cy="67" r="44" fill="#F7B844"/><circle cx="60" cy="67" r="35" fill="none" stroke="#FFD98A" stroke-width="3"/><ellipse cx="38" cy="78" rx="7" ry="4.5" fill="#F08A5D" opacity="0.55"/><ellipse cx="82" cy="78" rx="7" ry="4.5" fill="#F08A5D" opacity="0.55"/><circle cx="46" cy="62" r="6.5" fill="#17302A"/><circle cx="48.275" cy="59.725" r="2.21" fill="#fff"/><circle cx="74" cy="62" r="6.5" fill="#17302A"/><circle cx="76.275" cy="59.725" r="2.21" fill="#fff"/><path d="M47 79 Q60 92 73 79" stroke="#17302A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 
 function el(tag, attrs = {}, html = '') {
   const e = document.createElement(tag);
