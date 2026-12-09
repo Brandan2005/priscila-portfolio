@@ -6,7 +6,7 @@ import ClienteModal from '../components/admin/ClienteModal'
 import CalendarioView from '../components/admin/CalendarioView'
 
 // ── Protección simple con contraseña (Beta) ────────────────────────────────────
-const ADMIN_PASSWORD = 'demo' // copia demo: la contraseña real no se publica (también se entra con "Entrar como…")
+const ADMIN_PASSWORD = 'demo' // copia demo: acceso de prueba (también se entra con "Entrar como…")
 
 const TABS = [
   { id: 'clientes', label: 'Clientes', icon: Users },

@@ -2,7 +2,7 @@
  * WitService.js
  * NLP Processing for categorization.
  * Copia demo del portfolio: el servicio externo de lenguaje natural se reemplazó por
- * reglas locales simples (en el original se usa un servicio de NLP con su propia clave, que no se publica).
+ * reglas locales simples, para que la demo no dependa de servicios externos.
  */
 const RULES = [
   [/super|almac|verdu|carnic|chino/i, 'cat_super'],

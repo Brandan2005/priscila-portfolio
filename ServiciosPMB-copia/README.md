@@ -34,7 +34,7 @@ SPA con landing pública y panel. Un hook `useClientes` escucha la base en tiemp
 
 ## Decisiones técnicas
 - Tiempo real para que los pedidos aparezcan solos mientras el técnico está en la calle
-- En la copia, la contraseña real del panel se reemplazó por una de demo
+- En la copia, el acceso al panel es de prueba (contraseña "demo")
 
 ## Capturas
 ![serviciospmb-home](../docs/capturas/serviciospmb-home.png)
