@@ -1,0 +1,127 @@
+/* Más preguntas para la prueba completa, con lectura, y una versión para chicos. */
+import { mc, type Exercise } from './types'
+import type { Cefr } from './levels'
+
+const conv = (lines: [string, string][], a: string, o: string[]): Exercise => ({ t: 'conv', lines: lines.map(([who, en]) => ({ who, en })), a, o })
+const aud = (lines: [string, string][], q: string, a: string, o: string[]): Exercise => ({ t: 'audioq', lines: lines.map(([who, en]) => ({ who, en })), q, a, o })
+/** Lectura: el texto va en la consigna. */
+const read = (text: string, q: string, a: string, o: string[]) => mc(`${text}\n\n${q}`, a, o)
+
+export const moreBank: Record<Cefr, Exercise[]> = {
+  A1: [
+    mc('This is ___ umbrella.', 'an', ['an', 'a', 'the', 'some']),
+    mc('Her parents ___ teachers.', 'are', ['are', 'is', 'am', 'be']),
+    mc('What time ___ you get up?', 'do', ['do', 'does', 'are', 'is']),
+    mc('We have English ___ Monday.', 'on', ['on', 'in', 'at', 'to']),
+    mc('Look! The baby ___.', 'is sleeping', ['is sleeping', 'sleep', 'sleeps', 'sleeping']),
+    read('Ana lives in Lima with her two cats. She works in a hospital.', 'Where does Ana work?', 'In a hospital', ['In a hospital', 'In Lima school', 'At home', 'In a shop']),
+    read('The shop is open from 9 to 5. It is closed on Sunday.', 'When is the shop closed?', 'On Sunday', ['On Sunday', 'At 9', 'On Monday', 'At 5']),
+    conv([['A', 'Can I help you?'], ['B', '___']], "Yes, a coffee, please.", ['Yes, a coffee, please.', 'Yes, you can to.', 'I am fine, thanks.', 'It is a coffee.']),
+    aud([['Woman', 'Is your birthday in June?'], ['Man', 'No, it\'s in July, on the tenth.']], 'When is his birthday?', 'July 10th', ['July 10th', 'June 10th', 'July 2nd']),
+    aud([['Man', "I'd like two tickets, please."], ['Woman', "That's twelve pounds."]], 'How much are the tickets?', '£12', ['£12', '£20', '£2']),
+  ],
+  A2: [
+    mc('I ___ my keys. I can\'t find them.', 'have lost', ['have lost', 'lose', 'am losing', 'losed']),
+    mc('There aren\'t ___ eggs in the fridge.', 'any', ['any', 'some', 'much', 'a']),
+    mc('He drives very ___.', 'carefully', ['carefully', 'careful', 'care', 'carefuly']),
+    mc('It was raining ___ we stayed at home.', 'so', ['so', 'because', 'but', 'although']),
+    mc('I ___ TV when you called.', 'was watching', ['was watching', 'watched', 'watch', 'am watching']),
+    read('Dear Tom, the party is on Saturday at 7. Please bring something to drink. Food is not a problem: my mum is cooking.', 'What should Tom bring?', 'Drinks', ['Drinks', 'Food', 'A present', 'His mum']),
+    read('The museum is free for children under 12. Adults pay £8. Tickets are half price after 4 p.m.', 'How much is an adult ticket at 5 p.m.?', '£4', ['£4', '£8', 'Free', '£12']),
+    conv([['A', "What's the matter?"], ['B', '___'], ['A', 'You should see a doctor.']], "I've got a headache.", ["I've got a headache.", "I'm a doctor.", 'It was very nice.', "I don't matter."]),
+    aud([['Man', 'Shall we take the bus?'], ['Woman', "It's only ten minutes on foot. Let's walk."]], 'How will they go?', 'On foot', ['On foot', 'By bus', 'By taxi']),
+    aud([['Woman', "I can't come on Tuesday. Is Wednesday OK?"], ['Man', "Sorry, I'm away. What about Thursday?"], ['Woman', 'Perfect.']], 'When will they meet?', 'Thursday', ['Tuesday', 'Wednesday', 'Thursday']),
+  ],
+  B1: [
+    mc('I wish I ___ speak Italian.', 'could', ['could', 'can', 'will', 'am able']),
+    mc('I used ___ in a small village.', 'to live', ['to live', 'live', 'living', 'lived']),
+    mc('She asked me where I ___.', 'lived', ['lived', 'live', 'do live', 'did live']),
+    mc('If I had more money, I ___ a car.', 'would buy', ['would buy', 'will buy', 'buy', 'bought']),
+    mc('I\'m looking forward to ___ you.', 'seeing', ['seeing', 'see', 'seen', 'be seeing to']),
+    mc('When I arrived, the train ___.', 'had left', ['had left', 'has left', 'leaves', 'is left']),
+    read('Although the hotel looked modern in the photos, the rooms were old and the wifi rarely worked. The staff, however, could not have been kinder.', 'What was good about the hotel?', 'The staff', ['The staff', 'The rooms', 'The wifi', 'The photos']),
+    read('Remote work is popular, but many companies now ask employees to return to the office at least twice a week, arguing that teamwork suffers at a distance.', 'Why do companies want people back?', 'They think teamwork is worse.', ['They think teamwork is worse.', 'Offices are cheap.', 'Employees want it.', 'The internet is slow.']),
+    conv([['A', 'Do you mind if I open the window?'], ['B', '___']], 'Not at all. Go ahead.', ['Not at all. Go ahead.', 'Yes, please do.', 'No, I mind it.', 'I don\'t open.']),
+    aud([['Woman', "If I were you, I'd take the job in Madrid."], ['Man', "I know, but I'd miss my family."]], 'What is the man worried about?', 'Being far from his family', ['Being far from his family', 'The salary', 'Learning Spanish']),
+  ],
+  B2: [
+    mc('Hardly had I sat down ___ the phone rang.', 'when', ['when', 'than', 'then', 'that']),
+    mc('She must ___ left already; her coat isn\'t here.', 'have', ['have', 'had', 'be', 'to have']),
+    mc('Not only ___ late, but he also forgot the report.', 'was he', ['was he', 'he was', 'he is', 'did he']),
+    mc('I\'m having my car ___ tomorrow.', 'serviced', ['serviced', 'service', 'servicing', 'to service']),
+    mc('He is thought ___ the country last week.', 'to have left', ['to have left', 'leaving', 'that left', 'he left']),
+    mc('By this time next year, I ___ my degree.', 'will have finished', ['will have finished', 'finish', 'will finish', 'am finishing']),
+    read('The author argues that cities must be redesigned around pedestrians, yet she concedes that such changes rarely win elections, since the benefits take years to become visible.', 'Why are these changes politically difficult?', 'The results take a long time to appear.', ['The results take a long time to appear.', 'Pedestrians dislike them.', 'They are illegal.', 'Cities have no money.']),
+    read('Far from being a waste of time, boredom, researchers suggest, may actually fuel creativity by giving the mind space to wander.', 'What do researchers suggest about boredom?', 'It can help creativity.', ['It can help creativity.', 'It wastes time.', 'It causes stress.', 'It should be avoided.']),
+    conv([['A', "I can't believe she got promoted."], ['B', '___']], 'She does deserve it, to be fair.', ['She does deserve it, to be fair.', 'She is deserving to it.', 'To be fair of her.', 'I am believing.']),
+    aud([['Man', "They've put the launch back again."], ['Woman', "That's the third time. Someone should have seen this coming."]], 'How does the woman feel?', 'Critical of the planning', ['Critical of the planning', 'Happy about the delay', 'Surprised it launched']),
+  ],
+  C1: [
+    mc('Little ___ that the decision would cost him his career.', 'did he realise', ['did he realise', 'he realised', 'he did realise', 'realised he']),
+    mc('The proposal met with ___ opposition from residents.', 'fierce', ['fierce', 'tall', 'wide', 'heavy']),
+    mc('Had the warning been heeded, the disaster ___.', 'might have been averted', ['might have been averted', 'may be averted', 'was averted', 'would avert']),
+    mc('It is high time the government ___ action.', 'took', ['took', 'takes', 'take', 'has taken']),
+    mc('Her argument, ___ persuasive, overlooks one key fact.', 'albeit', ['albeit', 'despite', 'whereas', 'notwithstanding of']),
+    mc('They went to great ___ to keep the news secret.', 'lengths', ['lengths', 'efforts', 'distances', 'ways']),
+    read('The minister\'s remarks, widely interpreted as a retreat, were in fact carefully worded to preserve every option while appearing to concede ground.', 'What does the writer suggest about the remarks?', 'They were less of a retreat than they seemed.', ['They were less of a retreat than they seemed.', 'They were careless.', 'They ended the debate.', 'They were misquoted.']),
+    read('What is striking about the study is not its conclusion, which few would dispute, but the sheer length of time it took anyone to test the assumption.', 'What surprises the writer?', 'How long it took to test the idea', ['How long it took to test the idea', 'The conclusion', 'The cost of the study', 'The number of critics']),
+    conv([['A', 'Is she any good?'], ['B', '___']], 'Put it this way: I wouldn\'t hire her again.', ["Put it this way: I wouldn't hire her again.", 'Put her this way.', 'She is any good.', 'In a way of speaking, yes no.']),
+    aud([['Woman', "He's nothing if not persistent."], ['Man', 'That\'s one word for it. I\'d have said stubborn.']], 'What does the man think?', 'He is too stubborn.', ['He is too stubborn.', 'He has no talent.', 'He should try harder.']),
+  ],
+  C2: [
+    mc('The verdict, ___ surprising, did little to quell the unrest.', 'though hardly', ['though hardly', 'despite of', 'albeit of', 'however hard']),
+    mc('She has a ___ for saying exactly the wrong thing.', 'knack', ['knack', 'knock', 'nick', 'notch']),
+    mc('The new law is, to all ___ and purposes, a ban.', 'intents', ['intents', 'aims', 'ends', 'goals']),
+    mc('His explanation doesn\'t hold ___.', 'water', ['water', 'air', 'ground', 'weight']),
+    mc('He was ___ to admit defeat.', 'loath', ['loath', 'loathe', 'lothe', 'loth of']),
+    mc('Scarcely a day goes ___ without some new revelation.', 'by', ['by', 'on', 'past of', 'over']),
+    read('To call the memoir candid would be to mistake its calculated intimacy for honesty; each confession is placed, like a chess piece, to protect something more important.', 'What does the writer imply?', 'The confessions are strategic.', ['The confessions are strategic.', 'The memoir is honest.', 'The author likes chess.', 'The book is badly written.']),
+    read('It says something about the state of the debate that a proposal this modest should be greeted as radical.', 'What is the writer\'s view?', 'The debate has become very cautious.', ['The debate has become very cautious.', 'The proposal is too radical.', 'The debate is over.', 'Radical ideas are popular.']),
+    conv([['A', 'You could always apologise.'], ['B', '___']], 'I\'d sooner eat my hat.', ["I'd sooner eat my hat.", 'I would hat sooner.', 'I rather my hat.', 'Sooner I eat.']),
+    aud([['Man', "Well, that went swimmingly."], ['Woman', 'Quite. Remind me never to let you chair a meeting again.']], 'How did the meeting go?', 'Badly', ['Badly', 'Very well', 'It was cancelled']),
+  ],
+}
+
+/** Para menores: mismas habilidades con temas y frases de su mundo. */
+export const kidBank: Partial<Record<Cefr, Exercise[]>> = {
+  A1: [
+    mc('I ___ eight years old.', 'am', ['am', 'is', 'are', 'have']),
+    mc('This ___ my dog.', 'is', ['is', 'are', 'am', 'be']),
+    mc('A cat has four ___.', 'legs', ['legs', 'leg', 'hands', 'ears']),
+    mc('I ___ a red bike.', 'have', ['have', 'has', 'am', 'are']),
+    mc('She ___ swim very well.', 'can', ['can', 'cans', 'do', 'is']),
+    mc('Birds can ___.', 'fly', ['fly', 'drive', 'read', 'cook']),
+    mc('It\'s cold. Put on your ___.', 'coat', ['coat', 'sandals', 'ice cream', 'pencil']),
+    conv([['A', 'How old are you?'], ['B', '___']], "I'm nine.", ["I'm nine.", "I'm fine.", "It's blue.", 'Yes, I do.']),
+    conv([['A', 'Do you like pizza?'], ['B', '___']], 'Yes, I do!', ['Yes, I do!', 'Yes, I am!', 'Yes, it is pizza.', 'I am pizza.']),
+    aud([['Girl', "Where's my ball?"], ['Boy', "It's under the table."]], 'Where is the ball?', 'Under the table', ['Under the table', 'On the bed', 'In the bag']),
+    aud([['Boy', 'Is this your cat?'], ['Girl', "No, it's my sister's."]], 'Whose cat is it?', "Her sister's", ["Her sister's", 'Hers', "The boy's"]),
+    read('Tom has a dog. The dog is small and brown. Its name is Rex.', 'What colour is the dog?', 'Brown', ['Brown', 'Small', 'Black', 'Rex']),
+  ],
+  A2: [
+    mc('Yesterday we ___ to the zoo.', 'went', ['went', 'go', 'goes', 'going']),
+    mc('Elephants are ___ than dogs.', 'bigger', ['bigger', 'big', 'biggest', 'more big']),
+    mc('Did you ___ your homework?', 'do', ['do', 'did', 'does', 'doing']),
+    mc('I have ___ apples in my bag.', 'some', ['some', 'any', 'much', 'a']),
+    mc('Tomorrow I ___ visit my grandma.', "'m going to", ["'m going to", 'went to', 'am go', 'goes to']),
+    mc('You ___ run in the classroom.', "mustn't", ["mustn't", "don't have", 'should to', 'can to']),
+    conv([['A', 'What did you do on Saturday?'], ['B', '___']], 'I played football with my friends.', ['I played football with my friends.', 'I play football tomorrow.', 'Yes, I did.', 'On Saturday it is.']),
+    conv([['A', 'Can I borrow your pencil?'], ['B', '___']], 'Sure, here you are.', ['Sure, here you are.', 'I am a pencil.', 'Yes, I borrow.', 'Thank you very much.']),
+    aud([['Boy', 'Is your party on Saturday?'], ['Girl', 'No, on Sunday, at three.']], 'When is the party?', 'Sunday at three', ['Sunday at three', 'Saturday at three', 'Sunday at two']),
+    aud([['Girl', 'Why are you sad?'], ['Boy', 'I lost my new hat in the park.']], 'What did the boy lose?', 'His hat', ['His hat', 'His dog', 'His ball']),
+    read('Last summer, Lily went to the sea with her family. She swam every day and found a big shell.', 'What did Lily find?', 'A shell', ['A shell', 'A fish', 'A boat', 'Her family']),
+    read('Dogs can hear very well. They can hear sounds that people can\'t.', 'What are dogs good at?', 'Hearing', ['Hearing', 'Reading', 'Talking', 'Flying']),
+  ],
+  B1: [
+    mc('I have never ___ a real dinosaur bone.', 'seen', ['seen', 'saw', 'see', 'seeing']),
+    mc('If it rains, we ___ inside.', 'will play', ['will play', 'played', 'plays', 'would played']),
+    mc('She has lived here ___ she was three.', 'since', ['since', 'for', 'from', 'ago']),
+    mc('I was reading when my mum ___.', 'called', ['called', 'call', 'calling', 'calls']),
+    mc('The boy ___ won the race is my cousin.', 'who', ['who', 'which', 'what', 'where']),
+    mc('You should ___ more water.', 'drink', ['drink', 'to drink', 'drinking', 'drank']),
+    conv([['A', "I've lost my homework!"], ['B', '___']], 'Why don\'t you look in your bag?', ["Why don't you look in your bag?", 'I have lost.', 'Yes, you have.', 'You are homework.']),
+    aud([['Girl', "I've been to the moon in my dreams!"], ['Boy', "I've never dreamt about space. I usually dream about football."]], 'What does the boy dream about?', 'Football', ['Football', 'The moon', 'Space']),
+    read('Penguins are birds, but they can\'t fly. They use their wings to swim, and they can stay underwater for several minutes.', 'What do penguins use their wings for?', 'Swimming', ['Swimming', 'Flying', 'Eating', 'Sleeping']),
+    read('Mia wanted a pet, but her flat was too small for a dog. Her parents suggested a hamster, and now she loves it.', 'Why didn\'t Mia get a dog?', 'The flat was too small.', ['The flat was too small.', 'She hates dogs.', 'Dogs are expensive.', 'Her parents have a cat.']),
+  ],
+}

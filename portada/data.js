@@ -7,7 +7,7 @@ export const LINKS = {
 };
 
 // Demos ya publicadas (las demás muestran "Demo en preparación")
-export const READY = new Set(['studiobylo', 'lared']);
+export const READY = new Set(['studiobylo', 'lared', 'english', 'produccion', 'bluetti', 'mundogas', 'serviciospmb', 'gestorpmb', 'torija']);
 
 const demo = (s) => `https://priscila-demo-${s}.web.app`;
 const code = (folder) => `${LINKS.repo}/tree/main/${folder}`;
