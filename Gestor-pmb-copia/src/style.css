@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-premium-dark: #0a0a0b;
+  --color-premium-accent: #38bdf8;
+  --color-premium-secondary: #818cf8;
+  --color-premium-card: rgba(17, 17, 18, 0.7);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: var(--color-premium-dark);
+    color: #e2e8f0; /* slate-200 */
+    margin: 0;
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.3); /* premium-accent con opacidad */
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Fondo radial de la Landing */
+  .bg-premium-gradient {
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.15), var(--color-premium-dark));
+  }
+
+  /* Color de texto personalizado */
+  .text-premium-accent {
+    color: var(--color-premium-accent);
+  }
+
+  .text-premium-dark {
+    color: var(--color-premium-dark);
+  }
+
+  /* Tarjetas de cristal premium */
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Arreglo para que los SVG no se rompan ni ocupen toda la pantalla */
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom Scrollbar para el look Premium */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="pmbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="256" fill="url(#pmbGrad)"/>
+  <rect x="140" y="272" width="68" height="100" rx="16" fill="#ffffff"/>
+  <rect x="222" y="212" width="68" height="160" rx="16" fill="#ffffff"/>
+  <rect x="304" y="152" width="68" height="220" rx="16" fill="#ffffff"/>
+  <circle cx="338" cy="112" r="26" fill="#ffffff"/>
+</svg>
