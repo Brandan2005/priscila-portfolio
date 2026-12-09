@@ -1,4 +1,4 @@
-import { LINKS, FEATURED, PROJECTS, TECH, MOBILE, READY } from './data.js';
+import { LINKS, FEATURED, PROJECTS, TECH, MOBILE, READY } from './data.js?v=2';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/';
 const SIMPLE = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/';
@@ -43,18 +43,23 @@ const demoBtn = (p, label = 'Entrar a la demo') => (p.demoLabel || READY.has(p.i
   ? `<a class="btn primary" href="${p.demo}" ${p.demo.startsWith('./') ? '' : 'target="_blank" rel="noopener"'}>${esc(p.demoLabel || label)} →</a>`
   : '<span class="btn disabled" title="Esta demo todavía se está preparando">Demo en preparación</span>';
 
-$('#featured').innerHTML = FEATURED.map((p) => `
-  <article class="feat" style="--accent:${p.accent}">
-    <div class="feat-head"><span class="rubro">${esc(p.rubro)}</span>${p.live ? '<span class="live">● En uso</span>' : ''}</div>
-    <h3>${esc(p.name)}</h3>
-    <p class="pitch">${esc(p.pitch)}</p>
-    <p class="problem"><b>El problema:</b> ${esc(p.problem)}</p>
-    <ul class="bullets">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-    ${tags(p.stack)}
-    <div class="actions">
-      ${demoBtn(p)}
-      ${p.original ? `<a class="btn" href="${p.original}" target="_blank" rel="noopener">Ver original ↗</a>` : ''}
-      ${p.code ? `<a class="btn ghost" href="${p.code}" target="_blank" rel="noopener">Código</a>` : ''}
+$('#featured').innerHTML = FEATURED.map((p, i) => `
+  <article class="feat">
+    <span class="num mono">0${i + 1}</span>
+    <div class="feat-main">
+      <div class="feat-head"><span class="rubro">${esc(p.rubro)}</span>${p.live ? '<span class="live">En uso</span>' : ''}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="pitch">${esc(p.pitch)}</p>
+    </div>
+    <div class="feat-side">
+      <p class="problem"><b>El problema:</b> ${esc(p.problem)}</p>
+      <ul class="bullets">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+      ${tags(p.stack)}
+      <div class="actions">
+        ${demoBtn(p)}
+        ${p.original ? `<a class="btn ghost" href="${p.original}" target="_blank" rel="noopener">Ver original ↗</a>` : ''}
+        ${p.code ? `<a class="btn ghost" href="${p.code}" target="_blank" rel="noopener">Código</a>` : ''}
+      </div>
     </div>
   </article>`).join('');
 
@@ -70,8 +75,48 @@ $('#grid').innerHTML = PROJECTS.map((p) => `
     </div>
   </article>`).join('');
 
-$('#mobile-list').innerHTML = MOBILE.map((m) => `
-  <div class="mob"><h3>${esc(m.name)}</h3><p>${esc(m.text)}</p>
-  ${m.links.length ? `<div class="actions">${m.links.map(([l, h]) => `<a class="btn small" href="${h}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>` : ''}</div>`).join('');
+// ---------- Publicidad de Pimbi: botones de las tiendas ----------
+const STORE_ICONS = {
+  'App Store': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4.2zM14 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>',
+  'Google Play': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m17 8.4-3.6 3.6 3.6 3.6 4-2.3c.9-.5.9-1.8 0-2.3z"/><path fill="#4285f4" d="M3.6 2.3c.3-.2.8-.2 1.2 0L17 8.4 13.4 12z"/><path fill="#ea4335" d="M13.4 12 17 15.6 4.8 21.7c-.4.2-.9.2-1.2 0z"/></svg>',
+};
+const pimbi = MOBILE[0];
+$('#stores').innerHTML = pimbi.links.map(([l, h]) => `<a class="store" href="${h}" target="_blank" rel="noopener">${STORE_ICONS[l] || ''}<span><small>${l === 'App Store' ? 'Descargala en' : 'Disponible en'}</small>${esc(l)}</span></a>`).join('');
 
-$('#stat-proj').textContent = `${FEATURED.length + PROJECTS.length}`;
+$('#stat-proj').dataset.to = `${FEATURED.length + PROJECTS.length}`;
+
+// ---------- Animaciones ----------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// PORTFOLIO letra por letra
+const wm = document.querySelector('[data-split]');
+if (wm) wm.innerHTML = [...wm.textContent].map((c, i) => `<span class="ch" style="animation-delay:${0.08 + i * 0.06}s">${c}</span>`).join('');
+
+// Contadores
+function countUp(el) {
+  const to = +el.dataset.to || 0;
+  if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// Aparición al hacer scroll (con un pequeño escalonado entre hermanos)
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const sibs = [...el.parentElement.children].filter((x) => x.matches('.reveal, .feat, .card'));
+    el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`;
+    el.classList.add('in');
+    el.querySelectorAll('.count').forEach(countUp);
+    io.unobserve(el);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .feat, .card').forEach((el) => io.observe(el));
+
+// Barra de progreso de lectura
+const bar = document.querySelector('.progress');
+const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; };
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();

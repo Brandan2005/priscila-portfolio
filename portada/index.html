@@ -7,57 +7,65 @@
   <meta name="description" content="Portfolio de Priscila Brandan, desarrolladora web y mobile. Demos en vivo de sistemas reales hechos para negocios: turnos, ventas, service técnico, producción y finanzas." />
   <meta property="og:title" content="Portfolio · Priscila Brandan" />
   <meta property="og:description" content="Demos en vivo de los sistemas que desarrollé para negocios reales." />
-  <link rel="icon" href="./pimbi.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <script>
     try { const t = localStorage.getItem('pf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    document.documentElement.classList.add('js');
   </script>
 </head>
 <body>
   <a class="skip" href="#destacadas">Saltar a los proyectos</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="top">
-    <a class="brand" href="#inicio"><img src="./pimbi.svg" alt="" width="28" height="28" /> Priscila Brandan</a>
+    <a class="brand" href="#inicio"><span class="mark">PB</span><span>Priscila Brandan</span></a>
     <nav class="top-nav" aria-label="Secciones">
       <a href="#destacadas">Proyectos</a>
       <a href="#stack">Tecnologías</a>
       <a href="#ia">IA</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <button class="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"><span class="sun">☀︎</span><span class="moon">☾</span></button>
+    <button class="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"><span class="sun">○</span><span class="moon">●</span></button>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="hero-text">
-        <p class="eyebrow">Portfolio · Desarrolladora web y mobile</p>
-        <h1>Hago sistemas que <em>negocios reales</em> usan todos los días.</h1>
-        <p class="lead">Soy Priscila Brandan. Desde <b>PMB Desarrollo Web</b> diseño y programo plataformas completas para pymes: turnos con seña, ventas, service técnico, control de producción y finanzas. Escucho cómo trabaja cada negocio y lo convierto en una herramienta simple, rápida y medible.</p>
-        <div class="cta" id="hero-links"></div>
-        <p class="note">Todas las demos son <b>copias de solo vista</b> con datos ficticios: podés entrar como cliente, empleado o administración y recorrer los paneles sin crear cuenta.</p>
+      <p class="eyebrow mono reveal">Desarrolladora web &amp; mobile — Buenos Aires</p>
+      <h1 class="wordmark" aria-label="Portfolio">
+        <span class="wm-line"><span class="wm" data-split>PORTFOLIO</span></span>
+      </h1>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-name reveal">Priscila Brandan</p>
+          <p class="lead reveal">Hago sistemas que <strong>negocios reales usan todos los días</strong>. Desde PMB Desarrollo Web diseño y programo plataformas completas para pymes: turnos con seña, ventas, service técnico, control de producción y finanzas.</p>
+          <div class="cta reveal" id="hero-links"></div>
+        </div>
+        <dl class="stats reveal">
+          <div><dt>Proyectos entregados</dt><dd><span class="count" data-to="11" id="stat-proj">11</span></dd></div>
+          <div><dt>Roles por sistema</dt><dd><span class="count" data-to="3">3</span></dd></div>
+          <div><dt>Apps en tiendas</dt><dd><span class="count" data-to="2">2</span></dd></div>
+        </dl>
       </div>
-      <div class="hero-card" aria-hidden="true">
-        <div class="stat"><b id="stat-proj">10+</b><span>proyectos entregados</span></div>
-        <div class="stat"><b>3</b><span>roles por sistema<br>(cliente · staff · admin)</span></div>
-        <div class="stat"><b>2</b><span>apps publicadas en tiendas</span></div>
-        <img class="hero-pimbi" src="./pimbi.svg" alt="" />
-      </div>
+      <p class="note mono reveal">Todas las demos son copias de solo vista con datos ficticios · entrás como cliente, empleado o admin sin crear cuenta</p>
     </section>
 
     <section class="marquee-wrap" id="stack" aria-labelledby="stack-title">
-      <div class="section-head">
-        <h2 id="stack-title">Tecnologías que uso</h2>
+      <div class="section-head reveal">
+        <span class="idx mono">01</span>
+        <h2 id="stack-title">Tecnologías</h2>
         <p>Sacadas del código de mis proyectos, más Java: 3 años de estudio orientado a apps móviles.</p>
       </div>
       <div id="marquee" class="marquee"></div>
-      <div id="tech-list" class="tech-list"></div>
+      <div id="tech-list" class="tech-list reveal"></div>
     </section>
 
     <section id="destacadas" aria-labelledby="dest-title">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <span class="idx mono">02</span>
         <h2 id="dest-title">Proyectos destacados</h2>
         <p>Cuatro rubros distintos, con la complejidad de un producto real.</p>
       </div>
@@ -65,40 +73,58 @@
     </section>
 
     <section id="todos" aria-labelledby="all-title">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <span class="idx mono">03</span>
         <h2 id="all-title">Más proyectos</h2>
         <p>Cada uno resolvió un problema concreto de un cliente.</p>
       </div>
       <div id="grid" class="grid"></div>
     </section>
 
-    <section class="mobile" aria-labelledby="mob-title">
-      <div class="mobile-text">
-        <p class="eyebrow">Apps nativas</p>
-        <h2 id="mob-title">También desarrollo apps mobile para Android y iPhone</h2>
-        <p>Tengo cuenta de desarrolladora en App Store y Google Play: diseño, programo, publico y mantengo. Estas apps son productos propios, por eso su código es privado.</p>
-        <div id="mobile-list" class="mobile-list"></div>
+    <section class="app-ad reveal" aria-labelledby="ad-title">
+      <div class="ad-copy">
+        <p class="ad-kicker mono">App propia · disponible en App Store y Google Play</p>
+        <h2 id="ad-title">Conocé <span>Pimbi</span>.<br />Tu plata, en una charla.</h2>
+        <p class="ad-text">La app que desarrollé y publiqué: anotás tus gastos hablando, como te sale, y Pimbi ordena cuotas, tarjetas y vencimientos. Funciona sin internet y nunca te pide las claves del banco.</p>
+        <ul class="ad-points">
+          <li>Gastos por voz en español rioplatense</li>
+          <li>Cuotas, tarjetas y avisos de vencimiento</li>
+          <li>Metas de ahorro y gastos compartidos</li>
+        </ul>
+        <div class="stores" id="stores"></div>
+        <p class="ad-small">También desarrollo apps mobile para Android y iPhone para otros proyectos, como <b>VotAR</b>, una encuesta ciudadana pensada para personas mayores. El código de las apps propias es privado.</p>
       </div>
-      <div class="phone" aria-hidden="true"><div class="phone-screen"><img src="./pimbi.svg" alt="" /><b>Pimbi</b><span>“Gasté 12 mil en el súper”</span><i>✓ Anotado en Supermercado</i></div></div>
+      <div class="ad-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <img class="ad-pimbi" src="./pimbi.svg" alt="" />
+            <b>Pimbi</b>
+            <span class="bubble b1">“Gasté 12 mil en el súper”</span>
+            <span class="bubble b2">✓ Anotado en Supermercado</span>
+            <span class="bubble b3">Vence la Visa en 3 días</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="ia" class="ia" aria-labelledby="ia-title">
-      <div class="section-head">
+      <div class="section-head reveal">
+        <span class="idx mono">04</span>
         <h2 id="ia-title">Trabajo con IA</h2>
         <p>La uso como una compañera de equipo: rápida, pero siempre revisada.</p>
       </div>
       <div class="ia-grid">
-        <article><h3>Desarrollo asistido</h3><p>Programo con <b>Claude</b>, <b>Gemini</b> y <b>ChatGPT</b> para prototipar, refactorizar, escribir tests y documentar. Así entrego más rápido sin bajar la calidad.</p></article>
-        <article><h3>Saber pedir</h3><p>Le doy contexto, restricciones y ejemplos; divido el problema en pasos chicos y pido alternativas antes de decidir. Un buen pedido ahorra horas.</p></article>
-        <article><h3>Revisar lo que produce</h3><p>Leo cada cambio, lo pruebo y lo comparo con la documentación. La IA propone; la responsabilidad del código es mía.</p></article>
-        <article><h3>IA dentro de los productos</h3><p>Automaticé propuestas comerciales con Gemini en Make, y en PMB English un modelo corre <b>dentro del navegador</b>, sin servidores ni API keys.</p></article>
+        <article class="reveal"><span class="mono">a</span><h3>Desarrollo asistido</h3><p>Programo con <b>Claude</b>, <b>Gemini</b> y <b>ChatGPT</b> para prototipar, refactorizar, escribir tests y documentar. Así entrego más rápido sin bajar la calidad.</p></article>
+        <article class="reveal"><span class="mono">b</span><h3>Saber pedir</h3><p>Le doy contexto, restricciones y ejemplos; divido el problema en pasos chicos y pido alternativas antes de decidir.</p></article>
+        <article class="reveal"><span class="mono">c</span><h3>Revisar lo que produce</h3><p>Leo cada cambio, lo pruebo y lo comparo con la documentación. La IA propone; la responsabilidad del código es mía.</p></article>
+        <article class="reveal"><span class="mono">d</span><h3>IA dentro de los productos</h3><p>Automaticé propuestas comerciales con Gemini en Make, y en PMB English un modelo corre <b>dentro del navegador</b>, sin servidores ni API keys.</p></article>
       </div>
     </section>
 
     <section id="contacto" class="contact" aria-labelledby="ct-title">
-      <h2 id="ct-title">¿Hablamos?</h2>
-      <p>Busco sumarme a un equipo de desarrollo. Escribime por LinkedIn o mirá el código en GitHub.</p>
-      <div class="cta" id="contact-links"></div>
+      <h2 id="ct-title" class="reveal">¿Hablamos?</h2>
+      <p class="reveal">Busco sumarme a un equipo de desarrollo. Escribime por LinkedIn o mirá el código en GitHub.</p>
+      <div class="cta reveal" id="contact-links"></div>
     </section>
   </main>
 
@@ -107,6 +133,6 @@
     <p class="small">Las demos son copias de solo vista: los datos son ficticios y no se conectan a los sistemas reales. Los proyectos originales son privados.</p>
   </footer>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>
