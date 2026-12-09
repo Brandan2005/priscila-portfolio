@@ -1,110 +1,57 @@
-# PMB English
+# PMB English · copia demo
 
-*Practice Makes Better.*
+**Educación · aprender inglés**
 
-App para aprender inglés con tus libros o con una ruta según tu nivel, tu trabajo y tus
-objetivos. Pide una cuenta: el progreso se guarda en Firebase y funciona también sin
-conexión. Los PDFs quedan siempre en el dispositivo.
+👉 **[Entrar a la demo](https://priscila-demo-english.web.app)**
 
-- [Instalar en iPhone y Android](../docs/INSTALAR-EN-EL-CELULAR.md)
-- [Seguridad](../docs/SEGURIDAD.md)
-- [Plan comercial y roadmap](../docs/PLAN-COMERCIAL.md)
-- [Arquitectura, datos y carga](../docs/ARQUITECTURA.md)
-- [IAs y motores abiertos](../docs/IAS-ABIERTAS.md)
+> Copia de **solo vista** hecha para el portfolio de Priscila Brandan. No usa la base de datos real: todo funciona con un Firebase simulado en el navegador y **datos ficticios**. El proyecto original es privado.
 
-## Cómo correrla
+## El problema
+Las apps de idiomas no aprovechan el material que la persona ya tiene (libros, textos del trabajo) ni se adaptan a su profesión, y las que usan IA dependen de servidores caros.
 
-```bash
-cd pagina-ingles
-npm install
-npm run dev        # http://localhost:3000
-VITE_EMULATOR=1 npm run dev   # con firebase emulators:start, para probar sin tocar datos reales
-npm test           # tests de contenido, corrección e importador
-npm run build      # genera dist/
-```
+## La solución
+Una app web/móvil que arma una ruta según nivel, trabajo y objetivos, y que permite practicar con los propios libros. La IA y el OCR corren en el dispositivo.
 
-Para publicar en Firebase Hosting, desde la carpeta raíz del repo:
+## Funcionalidades
+- Test de nivel y ruta de lecciones cortas (gramática, vocabulario, sonidos, escuchar, hablar, escribir)
+- Escenas de la vida real y simulador de entrevista de trabajo
+- Lectura de PDFs y fotos de libros con OCR en el dispositivo
+- Tutor con IA local (WebLLM) y correcciones sin servidor
+- Racha, puntos y repaso espaciado
+- Funciona sin conexión; sincroniza la cuenta cuando hay internet
 
-```bash
-npm run deploy
-```
+## Beneficios para el negocio
+- Aprender con material propio y del propio rubro
+- Privacidad: los libros nunca salen del dispositivo
+- Casi sin costo de servidor por usuario
 
-## En el celular
+## Stack
+- React + TypeScript + Vite, Zustand
+- WebLLM (WebGPU/WebAssembly), Tesseract.js, PDF.js
+- Capacitor para iPhone y Android (voz, notificaciones, anuncios)
+- Firebase Auth + Firestore para cuentas y sincronización
 
-Un solo código sirve para web, iPhone y Android. La web es una PWA instalable, y las apps
-nativas se generan con Capacitor (carpetas `ios/` y `android/`):
+## Arquitectura (alto nivel)
+Offline-first: el dispositivo es la fuente de verdad y guarda al instante; la sincronización sube solo lo que cambió cada pocos segundos y une avances de varios dispositivos sin perder nada. Lo pesado (lector de PDF, IA) se descarga solo si se usa.
 
-```bash
-npm run ios        # genera y abre en Xcode
-npm run android    # genera y abre en Android Studio
-python3 scripts/icons.py   # regenera ícono y pantallas de carga
-```
+## Decisiones técnicas
+- Un solo código para web, iPhone y Android con Capacitor
+- IA en el navegador para no depender de API keys ni pagar por uso
+- Política de contenido (CSP) estricta y moderación para menores
+- Animaciones en CSS/SVG para teléfonos de gama baja
 
-## Cómo está conectado
+## Capturas
+![english-home](../docs/capturas/english-home.png)
 
-```
-src/
-├─ content/            Contenido escrito para esta app (no es texto de los libros)
-│  ├─ types.ts         Esquema único de lecciones y ejercicios
-│  ├─ efb/f01…f12.ts   English File Beginner, File por File
-│  ├─ verbs.ts         Tabla de verbos + conjugador
-│  ├─ sounds.ts        Los 44 sonidos con consejos
-│  ├─ path/            Camino propio A1 a C2: gramática común y temas por edad
-│  ├─ routes/          Primeras 4 unidades de A2 a C2
-│  ├─ placement.ts     Banco de la prueba de nivel
-│  ├─ listening.ts     Conversaciones por nivel
-│  ├─ jobs.ts          Inglés por rubro y entrevistas por nivel
-│  ├─ scenes.ts        Escenas ilustradas
-│  ├─ exams.ts         Formatos Cambridge, consignas de writing y oral
-│  └─ glossary.ts      Índice de todas las palabras del curso
-├─ lib/
-│  ├─ store.ts         Progreso, puntos, repaso, errores, ajustes (copia local)
-│  ├─ account.ts       Cuenta y sincronización con Firestore
-│  ├─ merge.ts         Une el progreso del dispositivo y el de la cuenta
-│  ├─ age.ts           Edad y plan: chicos, adolescentes, adultos
-│  ├─ tutorBot.ts      Tutor propio: charla y corrige sin descargas
-│  ├─ db.ts            PDFs, texto por página, cursos y cuentos (IndexedDB)
-│  ├─ courses.ts       Curso activo, biblioteca y avance por lección
-│  ├─ exercises.ts     Arma sesiones, tests y entrenamientos
-│  ├─ text.ts          Corrección de respuestas
-│  ├─ speech.ts        Voz y reconocimiento (Web Speech API)
-│  ├─ srs.ts           Repetición espaciada
-│  ├─ writingCheck.ts  Detector local de errores típicos
-│  ├─ dictionary.ts    Glosario + dictionaryapi.dev + MyMemory
-│  ├─ placement.ts     Lógica adaptativa de la prueba de nivel
-│  ├─ localai.ts       IA local con WebLLM (sin claves)
-│  └─ ai.ts            Descarga y estado de la IA opcional
-├─ importer/           De PDF a curso
-│  ├─ pdf.ts           Abre, dibuja y lee la capa de texto
-│  ├─ ocr.ts           OCR local con Tesseract
-│  ├─ layout.ts        Agrupa líneas en bloques y descarta ruido
-│  ├─ structure.ts     Detecta tipo de libro, unidades y capítulos
-│  └─ build.ts         Arma las lecciones, con o sin IA
-├─ components/         Reproductor de ejercicios, editor de writing, visor de página
-└─ pages/              Una pantalla por archivo
-```
+## Cómo verla
+- En vivo: https://priscila-demo-english.web.app — atajo para entrar directo a un panel: ?rol=alumna (cuenta con progreso) · sin parámetro: empieza de cero
+- En local: `npm install && npm run dev` dentro de esta carpeta.
+- Los datos de ejemplo están en `src/demo/config.js` y se restauran con "Entrar como… → Restaurar datos de ejemplo".
 
-### Qué pasa al subir un PDF
+## Qué cambió respecto del original
+- Se quitó toda configuración real (claves, URLs de backend, servidores y funciones).
+- `firebase/*` apunta a `../_shared/mock-firebase` mediante un alias de Vite (`vite.config`).
+- Se agregó la capa demo (`import 'demo-ui'`): banner, selector de rol y Pimbi.
 
-1. `Import.tsx` abre el archivo y adivina si es Student's Book, Workbook o cuento.
-2. Si es **English File Beginner**, lo vincula con el curso incluido: cada lección abre
-   sus páginas exactas.
-3. Si es un **cuento**, lee todas las páginas, detecta capítulos y crea la sección en
-   Biblioteca, con audio y palabras tocables sobre la página real.
-4. Si es un **libro nuevo**, lee todas las páginas, detecta unidades, te muestra la
-   cobertura, pregunta qué unidades no vas a ver y arma el curso.
-
-Para actualizar el curso incluido, editá `src/content/efb/`. `npm test` avisa si falta una
-lección, una página del libro o si un ejercicio está mal formado.
-
-## Inteligencia artificial
-
-| Motor | Para qué | Costo |
-| --- | --- | --- |
-| Tutor propio | Conversa y corrige desde el primer segundo, sin descargar nada | Gratis |
-| IA local (WebLLM) | Mejora el tutor. En la compu se descarga sola; en el teléfono se ofrece con un botón | Gratis, de 400 MB a 1 GB, necesita WebGPU |
-
-## Derechos de autor
-
-Este repo no incluye texto de los libros. Los PDFs quedan en el dispositivo donde los
-subas y no se comparten. No subas los PDFs al repositorio.
+---
+Diseñada y desarrollada por **Priscila Brandan** · [PMB Desarrollo Web](https://pmbdesarrolloweb.com.ar) · [Portfolio](https://priscila-brandan-portfolio.web.app)

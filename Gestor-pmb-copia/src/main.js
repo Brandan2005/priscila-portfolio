@@ -28,14 +28,4 @@ if (import.meta.env.DEV) {
 }
 
 // Register Service Worker for PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').then(reg => {
-      console.log('SW Registered', reg);
-    }).catch(err => {
-      console.log('SW Registration failed', err);
-    });
-  });
-}
-
-console.log('GestorPMB Macro-Architecture Initialized');
+// Copia demo: no se registra el service worker (ver public/sw.js).

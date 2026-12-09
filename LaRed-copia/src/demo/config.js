@@ -91,6 +91,21 @@ function build() {
     }
   }
 
+  // Agenda garantizada del técnico demo: visitas hoy y los próximos días
+  for (let off = 0; off < 7; off++) {
+    const d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + off);
+    if (d.getDay() === 0) continue;
+    for (let k = 0; k < (off === 0 ? 3 : 2); k++) {
+      const [gid, gen] = pick(R, gens);
+      const tipo = pick(R, TIPOS);
+      fs[`services/agenda${off}_${k}`] = {
+        generator_id: gid, generator_modelo: gen.modelo, tecnico_ids: ['demo-tecnico'], tecnico_nombres: ['Diego Demo'], cliente_id: gen.owner_id, cliente_nombre: gen.owner_nombre,
+        fecha: isoDate(d), estado: 'pendiente', tipo_servicio: tipo, recurrencia_meses: 12, horas_motor: gen.horas_motor, aceite_cambiado: false, filtros_cambiados: false, bujias_cambiadas: false, correa_cambiada: false,
+        refrigerante_nivel: 'ok', bateria_estado: 'ok', notas: '', fotos_urls: [], created_at: iso(new Date(d.getTime() - 5 * 864e5)), updated_at: iso(TODAY),
+      };
+    }
+  }
+
   // Consultas que llegan por el formulario de contacto
   const tiposC = ['compra', 'compra', 'mantenimiento', 'garantia', 'otro'];
   const msgs = { compra: '¿Qué generador me recomiendan para una casa con 2 aires acondicionados y bomba de agua?', mantenimiento: 'Necesito coordinar el service anual de mi equipo.', garantia: 'El equipo no arranca solo cuando se corta la luz, ¿lo cubre la garantía?', otro: '¿Hacen instalaciones en countries de zona norte?' };
@@ -115,7 +130,7 @@ const go = (label, role, path) => ({ label, role, path });
 
 export default {
   appId: 'lared',
-  version: 2,
+  version: 3,
   firestore: build,
   defaultLoginRole: 'cliente',
   users: {
@@ -125,7 +140,7 @@ export default {
   },
   demo: {
     portfolioUrl: PORTFOLIO_URL,
-    extraCss: 'nav.fixed, header.fixed, .fixed.top-0{top:34px !important}',
+    extraCss: 'nav.fixed, header.fixed, .fixed.top-0, aside.fixed, .fixed.inset-y-0{top:34px !important}',
     fetchMock: (url) => (url.pathname.includes('upload') ? { url: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="100%" height="100%" fill="#2b2b2b"/><text x="50%" y="50%" fill="#f97316" font-family="sans-serif" font-size="20" text-anchor="middle">Foto demo</text></svg>'), filename: 'demo.webp' } : null),
     roles: [
       { label: 'Visitante', desc: 'Web pública, catálogo y calculadora', role: null, path: '/' },

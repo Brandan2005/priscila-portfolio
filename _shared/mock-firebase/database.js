@@ -177,7 +177,9 @@ export function onValue(r, cb, errOrOpts, maybeOpts) {
     last = j;
     cb(s);
   };
-  queueMicrotask(run);
+  // Primera entrega con una pequeña demora, como la red real: algunas pantallas
+  // se suscriben a los cambios recién después de montarse.
+  setTimeout(run, 60);
   if (opts && opts.onlyOnce) return () => {};
   const unsub = subscribe(run);
   subs.set(unsub, [unsub]); // permite off(ref, 'value', unsubscribe)
